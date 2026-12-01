@@ -21,9 +21,23 @@ class ConsultarStock(
      * GET /articulos/{codigo}, actualiza el catálogo y vuelve a buscar (caso 5 de las reglas).
      */
     suspend fun porCodigo(codigo: String): StockArticulo? {
-        val limpio = codigo.trim()
-        return articulos.obtenerPorCodigo(limpio)
-            ?: if (connectivity.isOnline.value) articulos.buscarEnServidor(limpio) else null
+        val variantes = variantesCodigo(codigo)
+        return variantes.firstNotNullOfOrNull { articulos.obtenerPorCodigo(it) }
+            ?: if (connectivity.isOnline.value) variantes.firstNotNullOfOrNull { articulos.buscarEnServidor(it) } else null
+    }
+}
+
+/**
+ * Formas equivalentes de un mismo código. Un EAN-13 que empieza con 0 es un UPC-A, y el lector
+ * lo informa con 12 dígitos: se prueba también con el 0 adelante (y al revés).
+ */
+fun variantesCodigo(codigo: String): List<String> {
+    val limpio = codigo.trim()
+    if (!limpio.all(Char::isDigit)) return listOf(limpio)
+    return when {
+        limpio.length == 12 -> listOf(limpio, "0$limpio")
+        limpio.length == 13 && limpio.startsWith('0') -> listOf(limpio, limpio.drop(1))
+        else -> listOf(limpio)
     }
 }
 

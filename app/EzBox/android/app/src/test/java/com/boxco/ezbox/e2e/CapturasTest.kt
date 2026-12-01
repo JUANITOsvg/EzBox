@@ -103,7 +103,7 @@ class CapturasTest {
 
         // Validación: egreso mayor al stock (P03).
         rule.onNodeWithText("Egreso de Stock").performClick()
-        ingresarCodigo("0196800411205")
+        ingresarCodigo("0196800411204")
         esperar("Confirmar egreso")
         rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("999")
         rule.onNodeWithText("Confirmar egreso").performClick()
