@@ -94,7 +94,7 @@ class CapturasTest {
         // Flujo principal: elegir ingreso → escanear → cantidad → confirmar.
         rule.onNodeWithText("Ingreso de Stock").performClick()
         esperar("Ingresar Manualmente"); foto("03_escaner")
-        ingresarCodigo("7790001000016")
+        ingresarCodigo("7790001000019")
         esperar("Confirmar ingreso"); foto("04_cantidad")
         rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("2")
         foto("04b_cantidad_indicada")
@@ -132,7 +132,7 @@ class CapturasTest {
         rule.onNodeWithText("Inicio").performClick()
         esperar("Consultar Stock")
         rule.onNodeWithText("Consultar Stock").performClick()
-        ingresarCodigo("7798123456789")
+        ingresarCodigo("7798123456783")
         esperar("Conteo rápido"); foto("12_conteo_rapido")
     }
 }

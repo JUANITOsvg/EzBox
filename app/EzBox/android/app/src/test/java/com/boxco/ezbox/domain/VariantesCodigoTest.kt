@@ -16,7 +16,7 @@ class VariantesCodigoTest {
 
     @Test
     fun `EAN-13 comun y codigos alfanumericos quedan igual`() {
-        assertEquals(listOf("7790001000016"), variantesCodigo("7790001000016"))
+        assertEquals(listOf("7790001000019"), variantesCodigo("7790001000019"))
         assertEquals(listOf("EZBOX-SP-ERG1"), variantesCodigo("EZBOX-SP-ERG1"))
         assertEquals(listOf("123456789012X"), variantesCodigo("123456789012X"))
     }

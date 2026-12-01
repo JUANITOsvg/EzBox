@@ -66,17 +66,17 @@ INSERT INTO usuario (nombre, email, password_hash, activo) VALUES
 -- del servidor siempre coincide con la suma de los movimientos aceptados (RNF06).
 -- ---------------------------------------------------------------------------
 INSERT INTO articulo (codigo, nombre, descripcion) VALUES
-    ('7790001000016', 'Caja de cartón 40x30x30', 'Corrugado simple'),
-    ('7798123456789', 'Monitor Samsung 24”',    'SM-24X · Monitor LED Full HD'),
+    ('7790001000019', 'Caja de cartón 40x30x30', 'Corrugado simple'),
+    ('7798123456783', 'Monitor Samsung 24”',    'SM-24X · Monitor LED Full HD'),
     ('5099206020870', 'Teclado Logitech K120',   'LG-K120 · Teclado USB'),
     ('5099206027299', 'Mouse inalámbrico M280',  'LG-M280 · Mouse inalámbrico'),
     ('0196800411204', 'Notebook Lenovo V15',     'LN-V15G · Notebook 15,6"'),
-    ('7798000210201', 'Cable HDMI 2 m',          'CB-HD20 · Cable HDMI 2.0'),
+    ('7798000210200', 'Cable HDMI 2 m',          'CB-HD20 · Cable HDMI 2.0'),
     ('EZBOX-SP-ERG1', 'Soporte monitor Ergo',    'SP-ERG1 · Soporte articulado (código QR)');
 
 WITH apertura (codigo, cantidad) AS (
-    VALUES ('7790001000016', 10), ('7798123456789', 36), ('5099206020870', 118),
-           ('5099206027299', 74), ('0196800411204', 2), ('7798000210201', 243),
+    VALUES ('7790001000019', 10), ('7798123456783', 36), ('5099206020870', 118),
+           ('5099206027299', 74), ('0196800411204', 2), ('7798000210200', 243),
            ('EZBOX-SP-ERG1', 21)
 )
 INSERT INTO movimiento (id, articulo_id, usuario_id, tipo, cantidad, dispositivo_id, fecha_dispositivo)

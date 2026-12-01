@@ -32,7 +32,7 @@ import org.robolectric.annotation.Config
 class CircuitoCompletoTest {
 
     private val c get() = ApplicationProvider.getApplicationContext<EzBoxApp>().container
-    private val caja = "7790001000016"
+    private val caja = "7790001000019"
 
     @Before
     fun preparar() {
@@ -195,12 +195,12 @@ class CircuitoCompletoTest {
     fun caso5_un_codigo_fuera_del_catalogo_local_se_busca_en_el_servidor() {
         assertTrue(ingresar() is ResultadoLogin.Exito)
         val token = bloquear { c.authRepository.sesionActual()!!.token }
-        val dto = ServidorReal.articulo("7798123456789", token)
+        val dto = ServidorReal.articulo("7798123456783", token)
         // Se simula un catálogo local desactualizado borrando el artículo del dispositivo.
-        bloquear { c.database.openHelper.writableDatabase.execSQL("DELETE FROM articulos WHERE codigo = '7798123456789'") }
-        assertEquals(null, bloquear { c.articuloRepository.obtenerPorCodigo("7798123456789") })
+        bloquear { c.database.openHelper.writableDatabase.execSQL("DELETE FROM articulos WHERE codigo = '7798123456783'") }
+        assertEquals(null, bloquear { c.articuloRepository.obtenerPorCodigo("7798123456783") })
 
-        val encontrado = bloquear { c.consultarStock.porCodigo("7798123456789") }
+        val encontrado = bloquear { c.consultarStock.porCodigo("7798123456783") }
         assertEquals(dto.getValue("id").jsonPrimitive.long, encontrado!!.articulo.id)
         assertEquals(null, bloquear { c.consultarStock.porCodigo("NO-EXISTE-999") })
     }

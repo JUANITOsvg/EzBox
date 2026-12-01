@@ -37,7 +37,7 @@ class SinConexionTest {
     private val contexto get() = ApplicationProvider.getApplicationContext<Context>()
     private val c get() = ApplicationProvider.getApplicationContext<EzBoxApp>().container
     private lateinit var proxy: ProxyRed
-    private val caja = "7790001000016"
+    private val caja = "7790001000019"
 
     @Before
     fun preparar() {

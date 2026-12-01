@@ -53,12 +53,12 @@ Catálogo (para el ingreso manual del código en el emulador):
 
 | Artículo | Código | Stock inicial |
 |---|---|---|
-| Caja de cartón 40x30x30 | 7790001000016 | 10 (ejemplo del documento) |
-| Monitor Samsung 24” | 7798123456789 | 36 |
+| Caja de cartón 40x30x30 | 7790001000019 | 10 (ejemplo del documento) |
+| Monitor Samsung 24” | 7798123456783 | 36 |
 | Teclado Logitech K120 | 5099206020870 | 118 |
 | Mouse inalámbrico M280 | 5099206027299 | 74 |
 | Notebook Lenovo V15 | 0196800411204 | 2 |
-| Cable HDMI 2 m | 7798000210201 | 243 |
+| Cable HDMI 2 m | 7798000210200 | 243 |
 | Soporte monitor Ergo | EZBOX-SP-ERG1 | 21 |
 
 ## 2. Correr la app

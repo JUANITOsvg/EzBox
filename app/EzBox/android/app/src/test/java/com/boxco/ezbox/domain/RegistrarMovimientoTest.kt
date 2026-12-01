@@ -35,7 +35,7 @@ class RegistrarMovimientoTest {
     private val sesion = Sesion(1, "Juan Pérez", "token", ahora.plusSeconds(3600))
     private val movimientos = FakeMovimientos()
     private val articulos = FakeArticulos(
-        listOf(Articulo(id = 1, codigo = "7790001000016", nombre = "Caja de cartón", descripcion = "", stockConfirmado = 10)),
+        listOf(Articulo(id = 1, codigo = "7790001000019", nombre = "Caja de cartón", descripcion = "", stockConfirmado = 10)),
         movimientos,
     )
     private val sync = FakeSync()

@@ -169,7 +169,7 @@ fun EscanerScreen(
                         Text("Escribí el código de barras o QR del artículo", color = EzColor.TextoSuave, fontSize = 14.sp)
                         Spacer(Modifier.height(16.dp))
                         CampoEz(
-                            codigoManual, { codigoManual = it.trim() }, "Ej. 7798123456789",
+                            codigoManual, { codigoManual = it.trim() }, "Ej. 7798123456783",
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         )
                         Spacer(Modifier.height(12.dp))

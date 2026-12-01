@@ -11,24 +11,24 @@ class AntirreboteTest {
 
     @Test
     fun `el mismo codigo dentro de la ventana se descarta`() {
-        assertTrue(antirrebote.aceptar("7790001000016"))
+        assertTrue(antirrebote.aceptar("7790001000019"))
         ahora = 1_499
-        assertFalse(antirrebote.aceptar("7790001000016"))
+        assertFalse(antirrebote.aceptar("7790001000019"))
     }
 
     @Test
     fun `el mismo codigo pasada la ventana se acepta`() {
-        assertTrue(antirrebote.aceptar("7790001000016"))
+        assertTrue(antirrebote.aceptar("7790001000019"))
         ahora = 1_500
-        assertTrue(antirrebote.aceptar("7790001000016"))
+        assertTrue(antirrebote.aceptar("7790001000019"))
     }
 
     @Test
     fun `un codigo distinto se acepta enseguida`() {
-        assertTrue(antirrebote.aceptar("7790001000016"))
+        assertTrue(antirrebote.aceptar("7790001000019"))
         ahora = 10
         assertTrue(antirrebote.aceptar("7790001000023"))
         ahora = 20
-        assertTrue(antirrebote.aceptar("7790001000016"))
+        assertTrue(antirrebote.aceptar("7790001000019"))
     }
 }
