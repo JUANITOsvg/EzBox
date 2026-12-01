@@ -39,6 +39,11 @@ Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es
 Todo cambio entra a `develop` mediante Pull Request, con revisión técnica y verificación de alcance junto con la
 Product Owner y el diseñador UX/UI.
 
+### Finales de línea (Windows)
+
+El archivo [`.gitattributes`](.gitattributes) fija LF en `gradlew`, `*.sh` y `*.sql` (necesario para que funcionen
+dentro de Docker/Linux) y CRLF en `*.bat`, de modo que esos archivos no se rompan al clonar el repositorio en Windows.
+
 
 ## Equipo
 
