@@ -30,6 +30,8 @@ generadas). **Sigue pendiente** la lectura con la cámara real y la prueba en un
 | Lectura de 20 códigos con ML Kit en el emulador (`androidTest/LecturaCodigosTest`) | 1 | pasa |
 | Cierre forzado y reinicio del emulador (`scripts/reinicio-emulador.sh`) | 2 fases | pasa |
 | App en el emulador ↔ servidor en 10.0.2.2 (`androidTest/ConexionServidorTest`) | 1 | pasa |
+| Teléfono físico (moto g75 5G, Android 16): `connectedDebugAndroidTest` completo | 3 | 3 pasan |
+| Teléfono físico ↔ servidor por la red local (`ConexionServidorTest`) | 1 | pasa |
 
 ## Entorno de ejecución con Docker Compose
 
@@ -73,7 +75,7 @@ generadas). **Sigue pendiente** la lectura con la cámara real y la prueba en un
 | R6 API sin protección | **Validado** | P11 y `r6_…`. |
 | R7 Tiempo de sincronización | **Validado en JVM** | 30 pendientes: 458, 474 y 581 ms en tres corridas (límite 5 s). |
 | R8 Lotes simultáneos | **Validado** | P12. |
-| R9 Comunicación en el entorno de desarrollo | **Validado en parte** | La app se comunicó por HTTP con el servidor levantado con Docker Compose (circuito completo, 8 de 8). `network_security_config.xml` permite HTTP hacia 10.0.2.2 y la IP de la red local. Desde el emulador: `ConexionServidorTest` inicia sesión, sincroniza y busca un artículo por 10.0.2.2. Falta desde un dispositivo físico en la misma red. |
+| R9 Comunicación en el entorno de desarrollo | **Validado** | La app se comunicó por HTTP con el servidor levantado con Docker Compose (circuito completo, 8 de 8). `network_security_config.xml` permite HTTP hacia 10.0.2.2 y la IP de la red local. Desde el emulador (10.0.2.2) y desde un teléfono físico en la misma red Wi-Fi (`http://<IP del equipo>:8080/`): `ConexionServidorTest` inicia sesión, sincroniza y busca un artículo. |
 
 ## Requisitos no funcionales
 
@@ -105,6 +107,12 @@ y se leen con `crearLector()` (las mismas opciones que la cámara). Tiempo por l
 | Desenfocada | 14/20 | Code 128 y Code 39, sin lectura |
 | Lejos (30 % del tamaño, menos de 2 px por barra) | 6/20 | Solo leen QR, EAN-13 y EAN-8 cercanos al límite |
 
+En el teléfono físico el mismo lote da los mismos resultados, con lecturas de mediana 27–32 ms.
+
+**Cámara real (teléfono físico).** QR `EZBOX-SP-ERG1` en pantalla: 3 de 3 lecturas correctas, ML Kit 33–50 ms,
+1,1 a 3,8 s desde que se abre el escáner (incluye apuntar). Falta el lote completo de 20 códigos impresos con la
+cámara (`docs/codigos-prueba/codigos-prueba.html`).
+
 Normal, poca luz e inclinada son obligatorias en la prueba; las demás se informan. Code 39 no lleva dígito verificador:
 conviene preferir EAN/UPC, Code 128 o QR en las etiquetas propias.
 
@@ -129,8 +137,7 @@ conviene preferir EAN/UPC, Code 128 o QR en las etiquetas propias.
 - **Aviso de error de lectura.** El escáner nunca mostraba «No se pudo leer el código»: el error de ML Kit no llegaba
   a la vista.
 
-## Pendientes para el equipo (requieren un dispositivo físico)
+## Pendientes para el equipo
 
-1. **Lectura con cámara (R1).** 20 códigos impresos, en pantalla y dañados, con distintas condiciones de luz y distancias.
-2. **Dispositivo físico en la misma red (R9).** Configurar `ezbox.apiUrl` y `ezbox.hostLan` en `android/gradle.properties`
-   y correr `ConexionServidorTest` con `-Pandroid.testInstrumentationRunnerArguments.servidor=1`.
+1. **Lectura con cámara (R1).** Lote completo de 20 códigos impresos, en pantalla y dañados, con distintas condiciones
+   de luz y distancias (hoja en `docs/codigos-prueba`; lecturas en `adb logcat -s EzBoxMedicion`).
