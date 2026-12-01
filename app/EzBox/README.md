@@ -14,6 +14,48 @@ EzBox/
 └── docs/               RESULTADOS.md (P01–P13, R1–R9, RNF) y capturas de la app
 ```
 
+## 0. Requisitos (Linux, macOS o Windows)
+
+| Para | Instalar |
+|---|---|
+| Servidor y base | Docker Desktop (Windows/macOS) o Docker Engine con el plugin Compose (Linux) |
+| Compilar la app | Android Studio (trae el JDK 17 y el SDK). Sin Android Studio: JDK 17 y el SDK con `sdkmanager "platforms;android-35" "platform-tools"` y `ANDROID_HOME` apuntando al SDK |
+| Instalar en un teléfono | `adb` (viene en `platform-tools`) y en el teléfono: Opciones de desarrollador → Depuración USB |
+
+**Windows**: clonar con finales de línea LF (`git config --global core.autocrlf input`) para que `gradlew` y
+`init.sql` funcionen dentro de Docker. Usar `gradlew.bat` en lugar de `./gradlew`.
+
+Puesta en marcha completa:
+
+```bash
+git clone https://github.com/JUANITOsvg/EzBox.git && cd EzBox/app/EzBox
+cp .env.example .env                       # completar las dos claves (ver sección 1)
+docker compose up --build --wait           # servidor en http://localhost:8080
+cd android
+./gradlew :app:installDebug                # emulador encendido: usa http://10.0.2.2:8080/
+```
+
+**Teléfono real en la misma red Wi-Fi** (sin tocar `gradle.properties`):
+
+```bash
+# IP del equipo que corre Docker:
+#   Linux: ip -4 addr   ·   macOS: ipconfig getifaddr en0   ·   Windows: ipconfig (Dirección IPv4)
+./gradlew :app:installDebug -Pezbox.apiUrl=http://<IP>:8080/ -Pezbox.hostLan=<IP>
+```
+
+- El firewall del equipo debe aceptar conexiones entrantes al puerto 8080 (Windows lo pregunta la primera vez que
+  Docker publica el puerto; en Linux con `ufw`: `sudo ufw allow 8080/tcp`).
+- Probar desde el navegador del teléfono: `http://<IP>:8080/auth/login` debe responder (405 o 400); si no carga, es la
+  red o el firewall, no la app.
+- Redes que aíslan los dispositivos (Wi-Fi de invitados, facultad): conectar por USB y usar
+  `adb reverse tcp:8080 tcp:8080`, compilando con `-Pezbox.apiUrl=http://127.0.0.1:8080/`.
+- Con más de un dispositivo conectado, elegir uno con `ANDROID_SERIAL=<serial de adb devices>`.
+- Para compartir el APK sin cable: `./gradlew :app:assembleDebug` y pasar
+  `app/build/outputs/apk/debug/app-debug.apk` (instalar permitiendo «orígenes desconocidos»).
+
+Códigos para escanear: `docs/codigos-prueba/codigos-prueba.html` (imprimir al 100 % o mostrar en otra pantalla) y
+los QR sueltos `docs/codigos-prueba/qr-*.png`.
+
 ## 1. Levantar el servidor y la base de datos
 
 Requiere Docker con Docker Compose.
