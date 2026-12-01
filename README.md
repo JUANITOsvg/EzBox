@@ -17,6 +17,34 @@
 * **Base de Datos:** Room
 * **Escáner:** Google ML Kit / CameraX
 
+## Diseño UX/UI (Figma)
+
+El diseño de las pantallas vive en Figma y es la referencia visual para el desarrollo de la app.
+
+* **Prototipo:** [EzBox en Figma](https://www.figma.com/proto/fnn6acapUgBSw99g7ezTnu/EzBox?node-id=6-319)
+  (hace falta permiso de vista sobre el archivo).
+* **Exportación en el repositorio:** [`Figma/EzBox-vistas.png`](Figma/EzBox-vistas.png), una imagen con todos los
+  frames del archivo.
+
+### Cómo leer el archivo de diseño
+
+El lienzo está ordenado en filas. Cada fila es una pantalla o un flujo, y cada columna es un **estado** distinto de esa
+pantalla (vacía, con datos, con error, cargando, sin conexión, etc.). Diseñar cada estado por separado permite
+verificar después que la app los cubra todos.
+
+| Fila | Contenido |
+|---|---|
+| 1 | Componentes |
+| 2 | Inicio de sesión |
+| 3 | Inicio |
+| 4 | Escáner |
+| 5 | Ingreso y egreso de stock |
+| 6 | Conteo rápido |
+| 7 | Información del producto |
+| 8 | Buscar stock |
+| 9 | Movimientos |
+| 10 | Detalle del movimiento |
+
 ## Flujo de trabajo con Git
 
 El repositorio usa una versión adaptada de GitFlow:
