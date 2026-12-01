@@ -12,7 +12,14 @@ plugins {
 val apiUrl: String = providers.gradleProperty("ezbox.apiUrl").getOrElse("http://10.0.2.2:8080/")
 val hostLan: String = providers.gradleProperty("ezbox.hostLan").getOrElse("192.168.0.10")
 // HTTP permitido solo hacia el entorno local: emulador (10.0.2.2), el propio equipo y la IP de la red local.
-val hostsHttp = listOf("10.0.2.2", "localhost", "127.0.0.1", hostLan, URI(apiUrl).host).distinct()
+// Un servidor desplegado (https) no se agrega: queda solo con HTTPS.
+val hostsHttp = (listOf("10.0.2.2", "localhost", "127.0.0.1", hostLan) +
+    listOfNotNull(URI(apiUrl).takeIf { it.scheme == "http" }?.host)).distinct()
+
+// Firma del APK de release. Los datos van fuera del repositorio (~/.gradle/gradle.properties o -P):
+//   ezbox.firma.archivo=/ruta/ezbox-release.jks   ezbox.firma.clave=...   ezbox.firma.alias=ezbox
+val firmaArchivo: String? = providers.gradleProperty("ezbox.firma.archivo").orNull
+
 
 val generarConfiguracionRed = tasks.register("generarConfiguracionRed") {
     val salida = layout.buildDirectory.dir("generated/ezbox-red/res/xml")
@@ -55,9 +62,21 @@ android {
         buildConfigField("String", "HOSTS_HTTP_PERMITIDOS", "\"${hostsHttp.joinToString(",")}\"")
     }
 
+    signingConfigs {
+        if (firmaArchivo != null) {
+            create("release") {
+                storeFile = file(firmaArchivo)
+                storePassword = providers.gradleProperty("ezbox.firma.clave").get()
+                keyAlias = providers.gradleProperty("ezbox.firma.alias").getOrElse("ezbox")
+                keyPassword = providers.gradleProperty("ezbox.firma.clave").get()
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
         }
     }
     compileOptions {
