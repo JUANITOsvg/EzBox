@@ -1,9 +1,11 @@
 package com.boxco.ezbox.data.scanner
 
 import android.os.SystemClock
+import android.util.Log
 import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
+import com.boxco.ezbox.BuildConfig
 import com.google.mlkit.vision.barcode.BarcodeScanner
 import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.BarcodeScanning
@@ -21,8 +23,21 @@ val OPCIONES_LECTOR: BarcodeScannerOptions = BarcodeScannerOptions.Builder()
 
 fun crearLector(): BarcodeScanner = BarcodeScanning.getClient(OPCIONES_LECTOR)
 
-/** Primer valor legible de una lectura de ML Kit. */
-fun List<Barcode>.primerValor(): String? = firstNotNullOfOrNull { it.rawValue?.takeIf(String::isNotBlank) }
+/** Primer código legible de una lectura de ML Kit. */
+fun List<Barcode>.primerLegible(): Barcode? = firstOrNull { !it.rawValue.isNullOrBlank() }
+
+fun List<Barcode>.primerValor(): String? = primerLegible()?.rawValue
+
+private fun nombreFormato(formato: Int) = when (formato) {
+    Barcode.FORMAT_EAN_13 -> "EAN_13"
+    Barcode.FORMAT_EAN_8 -> "EAN_8"
+    Barcode.FORMAT_UPC_A -> "UPC_A"
+    Barcode.FORMAT_UPC_E -> "UPC_E"
+    Barcode.FORMAT_CODE_128 -> "CODE_128"
+    Barcode.FORMAT_CODE_39 -> "CODE_39"
+    Barcode.FORMAT_QR_CODE -> "QR_CODE"
+    else -> formato.toString()
+}
 
 /** Deja pasar cada código una sola vez dentro de la ventana, para no registrar dos veces la misma lectura. */
 class Antirrebote(
@@ -58,6 +73,7 @@ class BarcodeAnalyzer(
     private val antirrebote = Antirrebote(antirreboteMs)
 
     @Volatile private var procesando = false
+    private val apertura = SystemClock.elapsedRealtime()
 
     @ExperimentalGetImage
     override fun analyze(imageProxy: ImageProxy) {
@@ -68,9 +84,22 @@ class BarcodeAnalyzer(
         }
         procesando = true
         val imagen = InputImage.fromMediaImage(media, imageProxy.imageInfo.rotationDegrees)
+        val inicio = SystemClock.elapsedRealtime()
         scanner.process(imagen)
             .addOnSuccessListener { codigos ->
-                codigos.primerValor()?.takeIf(antirrebote::aceptar)?.let(onCodigo)
+                val codigo = codigos.primerLegible() ?: return@addOnSuccessListener
+                val valor = codigo.rawValue!!
+                if (!antirrebote.aceptar(valor)) return@addOnSuccessListener
+                if (BuildConfig.DEBUG) {
+                    // R1 con cámara real: cada lectura queda en Logcat (adb logcat -s EzBoxMedicion).
+                    val ahora = SystemClock.elapsedRealtime()
+                    Log.i(
+                        "EzBoxMedicion",
+                        "R1 camara formato=${nombreFormato(codigo.format)} valor=$valor " +
+                            "ms_mlkit=${ahora - inicio} ms_desde_apertura=${ahora - apertura}",
+                    )
+                }
+                onCodigo(valor)
             }
             .addOnFailureListener(onError)
             .addOnCompleteListener {
