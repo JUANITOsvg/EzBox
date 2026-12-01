@@ -1,0 +1,48 @@
+# Entorno de ejecución local de EzBox (desarrollo y demostración).
+#   1. cp .env.example .env   (y completar los secretos)
+#   2. docker compose up --build
+# El emulador de Android Studio accede al servidor en http://10.0.2.2:8080/.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ezbox
+      POSTGRES_USER: ${EZBOX_DB_USUARIO:-ezbox}
+      POSTGRES_PASSWORD: ${EZBOX_DB_PASSWORD:?Definí EZBOX_DB_PASSWORD en el archivo .env}
+    volumes:
+      # Se ejecuta solo la primera vez que se crea el volumen: crea las tablas y carga los datos de prueba.
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ezbox-datos:/var/lib/postgresql/data
+    # La base no publica su puerto: el servidor la alcanza por la red interna de Docker y así no choca
+    # con un PostgreSQL instalado en el equipo. Para inspeccionarla con un cliente, descomentar:
+    # ports:
+    #   - "127.0.0.1:${EZBOX_DB_PUERTO_LOCAL:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${EZBOX_DB_USUARIO:-ezbox} -d ezbox"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  servidor:
+    build: ./servidor
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      EZBOX_DB_URL: jdbc:postgresql://db:5432/ezbox
+      EZBOX_DB_USUARIO: ${EZBOX_DB_USUARIO:-ezbox}
+      EZBOX_DB_PASSWORD: ${EZBOX_DB_PASSWORD}
+      EZBOX_JWT_SECRETO: ${EZBOX_JWT_SECRETO:?Definí EZBOX_JWT_SECRETO (32 caracteres o más) en el archivo .env}
+      EZBOX_JWT_VIGENCIA: ${EZBOX_JWT_VIGENCIA:-24h}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      # Listo cuando acepta conexiones en el 8080 (bash ya viene en la imagen; no hace falta curl).
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 10s
+
+volumes:
+  ezbox-datos:

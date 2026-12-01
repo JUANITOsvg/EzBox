@@ -1,0 +1,11 @@
+# Solo para pruebas: secreto de prueba, nunca usado fuera de este perfil.
+spring:
+  datasource:
+    password: ${EZBOX_TEST_DB_PASSWORD:ezbox}
+ezbox:
+  jwt:
+    secreto: clave-de-prueba-solo-para-tests-0123456789abcdef
+    vigencia: 24h
+logging:
+  level:
+    com.boxco.ezbox: WARN

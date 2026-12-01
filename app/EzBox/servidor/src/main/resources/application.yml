@@ -1,0 +1,25 @@
+# Los secretos y direcciones se leen de variables de entorno: no se guardan en el repositorio.
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ezbox-servidor
+  datasource:
+    url: ${EZBOX_DB_URL:jdbc:postgresql://localhost:5432/ezbox}
+    username: ${EZBOX_DB_USUARIO:ezbox}
+    password: ${EZBOX_DB_PASSWORD}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+ezbox:
+  jwt:
+    secreto: ${EZBOX_JWT_SECRETO}          # al menos 32 caracteres
+    vigencia: ${EZBOX_JWT_VIGENCIA:24h}    # para la prueba R5 / P13 se puede usar 1m
+  zona-horaria: ${EZBOX_ZONA_HORARIA:America/Argentina/Buenos_Aires}
+
+logging:
+  level:
+    com.boxco.ezbox: INFO
