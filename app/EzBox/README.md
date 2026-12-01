@@ -45,7 +45,7 @@ cd android
 
 - El firewall del equipo debe aceptar conexiones entrantes al puerto 8080 (Windows lo pregunta la primera vez que
   Docker publica el puerto; en Linux con `ufw`: `sudo ufw allow 8080/tcp`).
-- Probar desde el navegador del teléfono: `http://<IP>:8080/auth/login` debe responder (405 o 400); si no carga, es la
+- Probar desde el navegador del teléfono: `http://<IP>:8080/auth/login` debe responder (un error 401 vacío es correcto); si no carga, es la
   red o el firewall, no la app.
 - Redes que aíslan los dispositivos (Wi-Fi de invitados, facultad): conectar por USB y usar
   `adb reverse tcp:8080 tcp:8080`, compilando con `-Pezbox.apiUrl=http://127.0.0.1:8080/`.
