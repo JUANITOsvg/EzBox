@@ -28,6 +28,7 @@
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone [https://github.com/JUANITOsvg/EzBox.git](https://github.com/JUANITOsvg/EzBox.git)
+   git clone https://github.com/JUANITOsvg/EzBox.git
    ```
-Y despues hago lo demas...
+2. **Seguir la puesta en marcha** (servidor con Docker, variables de entorno y compilación de la app) en
+   [`app/EzBox/README.md`](app/EzBox/README.md).
