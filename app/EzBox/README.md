@@ -100,7 +100,9 @@ la excepción.
 |---|---|
 | Integración del backend (P08, P09, P11, P12, R5, R6, R8, login, validaciones) | `cd servidor && ./gradlew test`. Con Docker en ejecución, Testcontainers levanta `postgres:16-alpine` con `db/init.sql`, igual que compose. Sin Docker, indicar en `EZBOX_TEST_DB_URL` una base inicializada con `db/init.sql`. |
 | Unitarias de la app (P01–P03, contrato de la API) y mediciones RNF01 y RNF03 en la JVM | `cd android && ./gradlew test`. Las pruebas de punta a punta se omiten solas si no se indica un servidor. |
-| Mediciones RNF01 y RNF03 en el emulador | Con el emulador encendido: `./gradlew :app:connectedDebugAndroidTest`. Los tiempos quedan en Logcat con la etiqueta `EzBoxMedicion`. |
+| Mediciones RNF01 y RNF03 y lectura de 20 códigos con ML Kit (R1) en el emulador | Con el emulador encendido: `./gradlew :app:connectedDebugAndroidTest`. Los tiempos y lecturas quedan en Logcat con la etiqueta `EzBoxMedicion`. Con más de un dispositivo conectado, elegir uno con `ANDROID_SERIAL=emulator-5554`. |
+| Cierre forzado y reinicio del emulador con pendientes (RNF04, R4) | `./scripts/reinicio-emulador.sh [serial]` |
+| App en el dispositivo ↔ servidor (R9) | Con el servidor en ejecución: `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.servidor=1 -Pandroid.testInstrumentationRunnerArguments.class=com.boxco.ezbox.ConexionServidorTest` |
 | Punta a punta contra el servidor real (P06, P08, P10, P13, R6, RNF08, caso 5) | Con el servidor en ejecución: `./gradlew :app:testDebugUnitTest --tests "*e2e.CircuitoCompletoTest" -Pezbox.apiUrl=http://127.0.0.1:8080/ -Dezbox.e2e=http://127.0.0.1:8080/`. Para P13, levantar el servidor con `EZBOX_JWT_VIGENCIA=30s` y agregar `-Dezbox.e2e.vigenciaSegundos=30`. |
 | Sin conexión con un proxy que corta la red (P05, P07, P10 sin red, R2, R4, RNF07) | `./gradlew :app:testDebugUnitTest --tests "*e2e.SinConexionTest" -Pezbox.apiUrl=http://127.0.0.1:18080/ -Dezbox.e2e=http://127.0.0.1:8080/ -Dezbox.e2e.proxy=18080` |
 | Capturas de las vistas | Igual que la prueba de punta a punta, con `--tests "*e2e.CapturasTest"`. Quedan en `app/build/capturas`. |

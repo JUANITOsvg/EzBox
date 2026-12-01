@@ -13,9 +13,10 @@ con la base inicializada por `db/init.sql`.
 - **Docker** (29.1): se levantó el stack con el `docker-compose.yml` del repositorio y se corrió la app contra él.
   Las pruebas del servidor también corrieron con Testcontainers.
 
-**Qué no se pudo ejecutar.** En este entorno no había KVM para el emulador ni cámara. Por eso no se midió en el
-dispositivo virtual de Android Studio ni se probó la lectura con cámara. Esos puntos figuran como **Pendiente**.
-Donde el documento pide medir en el emulador, se dejan los números de la JVM como referencia.
+**Emulador (1 de diciembre de 2026, segunda corrida).** Pixel 6 virtual, Android 17 (API 37, x86_64, KVM). Se
+midieron RNF01 y RNF03, se forzó el cierre de la app y se reinició el emulador con pendientes (RNF04), la app se
+comunicó con el servidor por 10.0.2.2 (R9) y se leyeron 20 códigos con ML Kit en el dispositivo (R1, imágenes
+generadas). **Sigue pendiente** la lectura con la cámara real y la prueba en un dispositivo físico.
 
 | Conjunto | Pruebas | Resultado |
 |---|---|---|
@@ -25,6 +26,10 @@ Donde el documento pide medir en el emulador, se dejan los números de la JVM co
 | Punta a punta app ↔ servidor real (`e2e/CircuitoCompletoTest`) | 8 | 8 pasan con el servidor como jar y 8 pasan contra el stack de `docker compose` |
 | Sin conexión app ↔ proxy ↔ servidor real (`e2e/SinConexionTest`) | 5 | 5 pasan |
 | Recorrido de las vistas con capturas (`e2e/CapturasTest`) | 1 | pasa (13 capturas en `docs/capturas`) |
+| Mediciones en el emulador (`RendimientoLocalTest`, `connectedDebugAndroidTest`) | 2 | 2 pasan |
+| Lectura de 20 códigos con ML Kit en el emulador (`androidTest/LecturaCodigosTest`) | 1 | pasa |
+| Cierre forzado y reinicio del emulador (`scripts/reinicio-emulador.sh`) | 2 fases | pasa |
+| App en el emulador ↔ servidor en 10.0.2.2 (`androidTest/ConexionServidorTest`) | 1 | pasa |
 
 ## Entorno de ejecución con Docker Compose
 
@@ -45,7 +50,7 @@ Donde el documento pide medir en el emulador, se dejan los números de la JVM co
 | P01 RF02 Egreso válido | **Pasa** | `RegistrarMovimientoTest`: stock 10, egreso 3 → PENDIENTE, stock mostrado 7, en el historial. Capturas 04–05 contra el servidor. |
 | P02 RF02 Cantidad inválida | **Pasa** | `RegistrarMovimientoTest`: vacía, 0, −1, 2,5, 2.5, texto y desbordamiento → error de validación, no se registra. |
 | P03 RF02 Egreso mayor al stock | **Pasa** | `RegistrarMovimientoTest` (stock 10, egreso 11) y captura 06: bloquea e informa el stock disponible y la última sincronización. |
-| P04 RF02 Código no registrado o ilegible | **Pasa** (no registrado) / **Pendiente** (código dañado) | Captura 07 y `caso5_…`: si no está en el catálogo local se consulta `GET /articulos/{codigo}`; si tampoco existe, «Artículo no registrado» sin permitir el movimiento. La lectura de un código dañado con la cámara queda para R1. |
+| P04 RF02 Código no registrado o ilegible | **Pasa** (no registrado) / **Pasa en emulador** (código dañado) / **Pendiente** con cámara | Captura 07 y `caso5_…`: si no está en el catálogo local se consulta `GET /articulos/{codigo}`; si tampoco existe, «Artículo no registrado» sin permitir el movimiento. `LecturaCodigosTest`: con rayón y mancha se leen 18 de 20 (fallan los 2 QR, sin lectura errónea). Falta con la cámara real (R1). |
 | P05 RF03 Consulta sin conexión | **Pasa** | `SinConexionTest.p05_…`: sin red, el indicador pasa a offline. Funcionan la consulta de stock por lista y por código, el historial (el más reciente primero) y el filtro «requiere revisión». Un registro queda PENDIENTE y el stock mostrado lo incluye. Intentar sincronizar no pierde nada. |
 | P06 RF04 Sincronización | **Pasa** | `p06_…`: 5 pendientes pasan a SINCRONIZADO y el stock del servidor y el confirmado local suben en 5. |
 | P07 RF04 Corte durante el envío | **Pasa** | `SinConexionTest.p07_…`: el proxy corta la conexión después de que el servidor registró el lote; los 3 movimientos siguen PENDIENTES. Al restablecerse la red vuelven DUPLICADO y el stock cambia una sola vez. |
@@ -60,28 +65,48 @@ Donde el documento pide medir en el emulador, se dejan los números de la JVM co
 
 | Riesgo | Estado | Evidencia |
 |---|---|---|
-| R1 Lectura de códigos | **Pendiente** | Requiere la cámara: 20 códigos (impresos, en pantalla y dañados) en 2 dispositivos virtuales y distintas condiciones de luz. Si el dispositivo no tiene cámara o ML Kit no inicia, la app no se cierra y ofrece el ingreso manual. |
+| R1 Lectura de códigos | **Validado en emulador** (decodificación) / **Pendiente** con cámara | `LecturaCodigosTest`: 20 códigos (6 EAN-13, 3 EAN-8, 3 UPC-A, 4 Code 128, 2 Code 39, 2 QR) generados y leídos con el mismo lector de ML Kit que usa la cámara. Ver la tabla de lectura. Falta la cámara real con códigos impresos y en pantalla. Si el dispositivo no tiene cámara o ML Kit no inicia, la app no se cierra y ofrece el ingreso manual. |
 | R2 Corte durante la sincronización | **Validado** | P07: 0 perdidos y 0 duplicados con un corte real de la conexión durante el envío. R4: los pendientes se conservan al cerrar. |
 | R3 Dos dispositivos sin conexión | **Validado** | P08. |
-| R4 Persistencia al cerrar o reiniciar | **Validado en JVM** | `SinConexionTest.r4_…`: 5 pendientes registrados sin red se conservan al cerrar la base y reabrir el archivo. Falta forzar el cierre de la app y reiniciar el emulador. |
+| R4 Persistencia al cerrar o reiniciar | **Validado** | `SinConexionTest.r4_…` en la JVM y `scripts/reinicio-emulador.sh` en el emulador: 5 pendientes guardados en la base real de la app siguen PENDIENTES después de `am force-stop` y `adb reboot`. |
 | R5 Token vencido sin conexión | **Validado** | P13, con un vencimiento real a los 30 s. |
 | R6 API sin protección | **Validado** | P11 y `r6_…`. |
 | R7 Tiempo de sincronización | **Validado en JVM** | 30 pendientes: 458, 474 y 581 ms en tres corridas (límite 5 s). |
 | R8 Lotes simultáneos | **Validado** | P12. |
-| R9 Comunicación en el entorno de desarrollo | **Validado en parte** | La app se comunicó por HTTP con el servidor levantado con Docker Compose (circuito completo, 8 de 8). `network_security_config.xml` permite HTTP hacia 10.0.2.2 y la IP de la red local. Falta repetirlo desde el emulador (10.0.2.2) y desde un dispositivo físico en la misma red. |
+| R9 Comunicación en el entorno de desarrollo | **Validado en parte** | La app se comunicó por HTTP con el servidor levantado con Docker Compose (circuito completo, 8 de 8). `network_security_config.xml` permite HTTP hacia 10.0.2.2 y la IP de la red local. Desde el emulador: `ConexionServidorTest` inicia sesión, sincroniza y busca un artículo por 10.0.2.2. Falta desde un dispositivo físico en la misma red. |
 
 ## Requisitos no funcionales
 
 | Requisito | Estado | Detalle |
 |---|---|---|
-| RNF01 Tiempo de respuesta | **Cumple en JVM** / **Pendiente** en emulador | 20 repeticiones con 1000 artículos. Consulta por código: máx. 29 ms. Guardar un movimiento: máx. 18 ms. Listar 1000 con stock: máx. 162 ms (límite 2000 ms). Repetir en el emulador con `connectedDebugAndroidTest`. |
+| RNF01 Tiempo de respuesta | **Cumple** (JVM y emulador) | 20 repeticiones con 1000 artículos (límite 2000 ms). Emulador: consulta por código máx. 1 ms, guardar un movimiento máx. 1 ms, listar 1000 con stock máx. 12 ms. JVM: 29, 18 y 162 ms. |
 | RNF02 Usabilidad | **Cumple** | Elegir ingreso o egreso → escanear → indicar la cantidad → confirmar: 4 interacciones (máximo 5). El campo de cantidad arranca vacío y con foco, y no hay pasos extra. |
-| RNF03 Almacenamiento local | **Cumple en JVM** / **Pendiente** en emulador | 30 movimientos en 66 ms (límite 5 s), todos disponibles tras cerrar y reabrir la base. |
-| RNF04 Persistencia offline | **Cumple en JVM** / **Pendiente** en emulador | Ver R4. |
+| RNF03 Almacenamiento local | **Cumple** (JVM y emulador) | 30 movimientos en 9–13 ms en el emulador y 66 ms en la JVM (límite 5 s), todos disponibles tras cerrar y reabrir la base. |
+| RNF04 Persistencia offline | **Cumple** (JVM y emulador) | Ver R4. |
 | RNF05 Seguridad | **Cumple** | JWT HS256 de 24 h, BCrypt, 401 en todos los endpoints salvo el login (P11) y usuario tomado del token. HTTP solo hacia el entorno local; HTTPS para cualquier otro host. |
 | RNF06 Consistencia | **Cumple** | P09 y P12. En cada prueba el stock coincide con la suma de los movimientos aceptados. |
 | RNF07 Tolerancia a fallos | **Cumple** | `SinConexionTest.rnf07_…`: con el servidor inaccesible, `SyncWorker` devuelve `retry()` (WorkManager aplica la espera exponencial) y nada se pierde; al restablecerse devuelve `success()` y sincroniza. P07 cubre el corte durante el envío. |
 | RNF08 Tiempo de sincronización | **Cumple en JVM** | Ver R7. |
+
+## Lectura de códigos en el emulador (R1)
+
+`LecturaCodigosTest`, 20 códigos por condición. Las imágenes se generan con ZXing sobre un fondo gris de 960×720
+y se leen con `crearLector()` (las mismas opciones que la cámara). Tiempo por lectura: mediana 115–122 ms, máximo 145 ms.
+
+| Condición | Leídos | Fallas |
+|---|---|---|
+| Normal | 20/20 | — |
+| Poca luz (35 % del brillo) | 20/20 | — |
+| Sobreexpuesta | 20/20 | — |
+| Inclinada 15° | 20/20 | — |
+| Con ruido | 20/20 | — |
+| Girada 90° | 19/20 | Code 39 `EZ-0001` leído como `EZ70001` (lectura errónea) |
+| Dañada (rayón y mancha) | 18/20 | Los 2 QR, sin lectura |
+| Desenfocada | 14/20 | Code 128 y Code 39, sin lectura |
+| Lejos (30 % del tamaño, menos de 2 px por barra) | 6/20 | Solo leen QR, EAN-13 y EAN-8 cercanos al límite |
+
+Normal, poca luz e inclinada son obligatorias en la prueba; las demás se informan. Code 39 no lleva dígito verificador:
+conviene preferir EAN/UPC, Code 128 o QR en las etiquetas propias.
 
 ## Errores encontrados durante la validación (corregidos)
 
@@ -98,11 +123,14 @@ Donde el documento pide medir en el emulador, se dejan los números de la JVM co
 - **Testcontainers y Docker 29.** Testcontainers 1.19 (el que trae Spring Boot 3.3) no funcionaba con Docker 29:
   usa la API 1.32 y Docker exige como mínimo la 1.44. Se actualizó a 1.21.4.
 - **Servidor sin healthcheck.** Se agregó, así `docker compose up --wait` espera a que esté listo.
+- **EAN-13 que empieza con 0.** ML Kit lo informa como UPC-A de 12 dígitos (`196800411204`), y el artículo aparecía
+  como no registrado. Ahora la búsqueda prueba las dos formas. Encontrado con `LecturaCodigosTest`.
+- **Código semilla inválido.** `0196800411205` tenía mal el dígito verificador; el correcto es `0196800411204`.
+- **Aviso de error de lectura.** El escáner nunca mostraba «No se pudo leer el código»: el error de ML Kit no llegaba
+  a la vista.
 
-## Pendientes para el equipo (requieren Docker, emulador o cámara)
+## Pendientes para el equipo (requieren un dispositivo físico)
 
-1. **Mediciones en el emulador.** Con el emulador encendido, correr `cd android && ./gradlew :app:connectedDebugAndroidTest`.
-   Mide RNF01 y RNF03 en el dispositivo virtual, como pide el documento.
-2. **Cierre forzado y reinicio del emulador** con movimientos pendientes (RNF04).
-3. **Lectura con cámara (R1).** Usar 20 códigos con distintas condiciones de luz y distancias.
-4. **Dispositivo físico en la misma red (R9).** Configurar `ezbox.apiUrl` y `ezbox.hostLan` en `android/gradle.properties`.
+1. **Lectura con cámara (R1).** 20 códigos impresos, en pantalla y dañados, con distintas condiciones de luz y distancias.
+2. **Dispositivo físico en la misma red (R9).** Configurar `ezbox.apiUrl` y `ezbox.hostLan` en `android/gradle.properties`
+   y correr `ConexionServidorTest` con `-Pandroid.testInstrumentationRunnerArguments.servidor=1`.
