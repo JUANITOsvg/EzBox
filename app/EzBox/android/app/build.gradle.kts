@@ -136,6 +136,7 @@ dependencies {
     // Prueba de punta a punta contra el servidor real (opcional, ver README).
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.test.ext.junit)
 
     testImplementation(libs.androidx.test.rules)
     testImplementation(libs.work.testing)

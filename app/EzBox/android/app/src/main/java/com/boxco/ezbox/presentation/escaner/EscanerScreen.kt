@@ -58,6 +58,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -119,6 +120,7 @@ fun EscanerScreen(
             MarcoEscaner(
                 activo = permisoCamara && ui.noRegistrado == null,
                 onCodigo = vm::onCodigo,
+                onErrorLectura = vm::onErrorLectura,
                 modifier = Modifier.padding(horizontal = 44.dp),
             )
             Spacer(Modifier.height(26.dp))
@@ -168,7 +170,7 @@ fun EscanerScreen(
                         Spacer(Modifier.height(16.dp))
                         CampoEz(
                             codigoManual, { codigoManual = it.trim() }, "Ej. 7798123456789",
-                            keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         )
                         Spacer(Modifier.height(12.dp))
                         BotonPrimario("Buscar", { vm.onCodigo(codigoManual) }, habilitado = codigoManual.isNotBlank(), cargando = ui.buscando)
@@ -199,7 +201,12 @@ fun EscanerScreen(
 }
 
 @Composable
-private fun MarcoEscaner(activo: Boolean, onCodigo: (String) -> Unit, modifier: Modifier = Modifier) {
+private fun MarcoEscaner(
+    activo: Boolean,
+    onCodigo: (String) -> Unit,
+    onErrorLectura: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     // Respeta "Quitar animaciones" del sistema: la línea queda fija en el centro.
     val animar = remember {
@@ -223,7 +230,7 @@ private fun MarcoEscaner(activo: Boolean, onCodigo: (String) -> Unit, modifier: 
             .background(Color(0xFF0E0E12))
             .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(18.dp)),
     ) {
-        if (activo) CamaraConLector(onCodigo, Modifier.fillMaxSize())
+        if (activo) CamaraConLector(onCodigo, onErrorLectura, Modifier.fillMaxSize())
         Box(
             Modifier
                 .offset(y = maxHeight * avance)
@@ -238,21 +245,24 @@ private fun MarcoEscaner(activo: Boolean, onCodigo: (String) -> Unit, modifier: 
 
 /** CameraX + ML Kit. Se libera la cámara al salir de la vista. */
 @Composable
-private fun CamaraConLector(onCodigo: (String) -> Unit, modifier: Modifier = Modifier) {
+private fun CamaraConLector(onCodigo: (String) -> Unit, onErrorLectura: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val onCodigoActual by rememberUpdatedState(onCodigo)
+    val onErrorActual by rememberUpdatedState(onErrorLectura)
     val previewView = remember { PreviewView(context).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
 
     DisposableEffect(lifecycleOwner) {
         val executor = Executors.newSingleThreadExecutor()
         // Si ML Kit no puede inicializarse, no se abre la cámara: queda el ingreso manual.
-        val analizador = runCatching { BarcodeAnalyzer(onCodigo = { onCodigoActual(it) }) }.getOrNull()
+        val analizador = runCatching { BarcodeAnalyzer(onCodigo = { onCodigoActual(it) }, onError = { onErrorActual() }) }.getOrNull()
         val futuro = ProcessCameraProvider.getInstance(context)
         var proveedor: ProcessCameraProvider? = null
+        var liberado = false
         futuro.addListener({
             // Sin cámara disponible (o falla al abrirla) se sigue con el ingreso manual.
-            if (analizador != null) runCatching {
+            // Si la vista ya se cerró antes de obtener el proveedor, no se abre la cámara.
+            if (analizador != null && !liberado) runCatching {
                 val p = futuro.get().also { proveedor = it }
                 val preview = Preview.Builder().build().also { it.setSurfaceProvider(previewView.surfaceProvider) }
                 val analisis = ImageAnalysis.Builder()
@@ -265,6 +275,7 @@ private fun CamaraConLector(onCodigo: (String) -> Unit, modifier: Modifier = Mod
         }, ContextCompat.getMainExecutor(context))
 
         onDispose {
+            liberado = true
             proveedor?.unbindAll()
             analizador?.cerrar()
             executor.shutdown()
