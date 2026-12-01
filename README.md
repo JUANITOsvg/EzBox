@@ -17,6 +17,33 @@
 * **Base de Datos:** Room
 * **Escáner:** Google ML Kit / CameraX
 
+## Flujo de trabajo con Git
+
+El repositorio usa una versión adaptada de GitFlow:
+
+| Rama | Uso |
+|---|---|
+| `main` | Entregas oficiales e hitos del cuatrimestre (protegida) |
+| `develop` | Integración continua: acá se consolida el código validado |
+| `feature/*` | Una tarea, pantalla o módulo por rama, creada desde `develop` |
+| `fix/*` | Correcciones puntuales detectadas durante la integración |
+
+El detalle completo está en [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+### Commits y Pull Requests
+
+Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/)
+(`feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`), por ejemplo:
+`feat(scanner): agrega lectura de EAN-13 con ML Kit`.
+
+Todo cambio entra a `develop` mediante Pull Request, con revisión técnica y verificación de alcance junto con la
+Product Owner y el diseñador UX/UI.
+
+### Finales de línea (Windows)
+
+El archivo [`.gitattributes`](.gitattributes) fija LF en `gradlew`, `*.sh` y `*.sql` (necesario para que funcionen
+dentro de Docker/Linux) y CRLF en `*.bat`, de modo que esos archivos no se rompan al clonar el repositorio en Windows.
+
 
 ## Equipo
 
