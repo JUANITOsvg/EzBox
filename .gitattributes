@@ -1,0 +1,8 @@
+# Finales de linea que deben respetarse en cualquier sistema (Windows incluido).
+# gradlew, los scripts .sh y init.sql se ejecutan dentro de Docker/Linux: con CRLF fallan.
+gradlew     text eol=lf
+*.sh        text eol=lf
+*.sql       text eol=lf
+
+# Los scripts de Windows necesitan CRLF.
+*.bat       text eol=crlf
