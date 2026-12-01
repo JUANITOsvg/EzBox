@@ -66,6 +66,43 @@ La hoja *EzBox · Componentes* reúne los elementos reutilizables que usan todas
   como destino activo.
 * **Íconos sueltos:** confirmación (check), escáner, menos y artículo (caja).
 
+### Inicio de sesión (fila 2)
+
+Pantalla con el logo *EzBox. Inventario simple*, la bajada *Inventario y logística, siempre en movimiento.* y el
+formulario *Iniciar sesión* (correo electrónico y contraseña). Seis estados:
+
+1. **Vacía:** campos sin completar y botón *Ingresar como operario* deshabilitado.
+2. **Completa:** campos con datos y botón habilitado.
+3. **Credenciales inválidas:** mensaje en rojo *Correo o contraseña incorrectos, o usuario inactivo*.
+4. **Sin conexión:** mensaje en rojo *Se requiere conexión con el servidor para iniciar sesión*.
+5. **Ingresando:** el botón muestra un indicador de carga.
+6. **Cargando:** pantalla en blanco con indicador de progreso.
+
+### Inicio (fila 3)
+
+Pantalla principal del operario (por ejemplo *Hola, Juan · Operario · Turno tarde*, con avatar de iniciales).
+Incluye:
+
+* Indicador de conexión: **Online** (verde) u **Offline** (ámbar).
+* Banner *Actividad de hoy* con el contador de movimientos del día.
+* Dos tarjetas de acción, *Ingreso de Stock* ("Registrá mercadería recibida") y *Egreso de Stock* ("Prepará una
+  salida"), y el botón *Consultar Stock*.
+* Leyenda *N movimiento pendiente de sincronizar* cuando hay movimientos guardados en el dispositivo.
+
+Ocho estados:
+
+1. Sin movimientos (0), online.
+2. Con 1 movimiento, online.
+3. Con 1 movimiento pendiente, offline, con el banner *Modo Offline - Guardando en dispositivo*.
+4. Sesión vencida: banner *La sesión venció* ("Tus movimientos siguen guardados. Volvé a ingresar para
+   sincronizarlos") con la acción *Ingresar*.
+5. Menú del avatar desplegado con la opción *Cerrar sesión*.
+6. Aviso emergente (toast) tras registrar un ingreso: *Ingreso de 2 registrado. Stock: 12*.
+7. Aviso emergente tras registrar un egreso: *Egreso de 1 registrado. Stock: 1*.
+8. Aviso emergente de un ingreso hecho sin conexión, con el agregado *Modo Offline - Guardado en dispositivo*.
+
+La barra inferior (*Inicio*, *Historial*, *Inventario*) está presente en todas las pantallas principales.
+
 ## Flujo de trabajo con Git
 
 El repositorio usa una versión adaptada de GitFlow:
