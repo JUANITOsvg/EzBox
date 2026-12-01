@@ -45,6 +45,27 @@ verificar después que la app los cubra todos.
 | 9 | Movimientos |
 | 10 | Detalle del movimiento |
 
+### Componentes (fila 1)
+
+La hoja *EzBox · Componentes* reúne los elementos reutilizables que usan todas las pantallas:
+
+* **Botones primarios** (relleno violeta oscuro) y **secundarios** (contorno), cada uno en tres estados:
+  normal, deshabilitado y una tercera variante de interacción (presionado o con foco). Ejemplo de texto:
+  *Confirmar ingreso*.
+* **Botones circulares** `+` (relleno) y `−` (contorno), usados para ajustar cantidades.
+* **Campos de texto:** correo electrónico, contraseña (con ícono para mostrar u ocultar) y buscador por nombre o
+  código con acceso al escáner.
+* **Banners de estado**, con ícono y color según el significado:
+  * Verde: *Movimiento sincronizado* y *Cantidad actualizada*.
+  * Ámbar: *Modo Offline - Guardando en dispositivo*, *Requiere revisión*, *Pendiente de sincronización*,
+    *Incluye movimientos pendientes* y *Sin conexión*.
+  * Rojo: *RECHAZADO*, con el motivo (por ejemplo `ARTICULO_INEXISTENTE`).
+* **Tarjeta de artículo:** nombre, código, descripción y cantidad *DISPONIBLE* (con la nota *incluye pendientes*
+  cuando corresponde).
+* **Barra de navegación inferior** con tres destinos: *Inicio*, *Historial* e *Inventario*, mostrada con cada uno
+  como destino activo.
+* **Íconos sueltos:** confirmación (check), escáner, menos y artículo (caja).
+
 ## Flujo de trabajo con Git
 
 El repositorio usa una versión adaptada de GitFlow:
