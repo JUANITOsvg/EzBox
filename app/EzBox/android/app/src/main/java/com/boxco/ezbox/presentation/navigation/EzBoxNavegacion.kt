@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
@@ -75,20 +76,20 @@ import kotlinx.serialization.Serializable
 @Serializable data class RutaInfoProducto(val articuloId: Long)
 @Serializable data class RutaDetalleMovimiento(val movimientoId: String)
 
-private class Pestania(
+internal class Pestania(
     val ruta: Any,
     val etiqueta: String,
     val icono: ImageVector,
     val esDestino: (NavDestination) -> Boolean,
 )
 
-private val pestanias = listOf(
+internal val pestanias = listOf(
     Pestania(RutaInicio, "Inicio", Icons.Outlined.Home) { it.hasRoute<RutaInicio>() },
     Pestania(RutaHistorial, "Historial", Icons.Outlined.History) { it.hasRoute<RutaHistorial>() },
     Pestania(RutaInventario, "Inventario", Icons.Outlined.Search) { it.hasRoute<RutaInventario>() },
 )
 
-private fun Pestania.activa(destino: NavDestination?) = destino?.hierarchy?.any(esDestino) == true
+internal fun Pestania.activa(destino: NavDestination?) = destino?.hierarchy?.any(esDestino) == true
 
 /** Raíz: sin sesión muestra Acceso; con sesión, la navegación del operario. */
 @Composable
@@ -126,31 +127,47 @@ private fun NavegacionOperario() {
     Scaffold(
         containerColor = Color.White,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        snackbarHost = { SnackbarHost(snackbar) },
-        bottomBar = { if (enPestania) BarraInferior(nav) },
+        // Sobre la barra inferior cuando está visible (la barra es parte de cada pestaña).
+        snackbarHost = {
+            SnackbarHost(snackbar, if (enPestania) Modifier.navigationBarsPadding().padding(bottom = AltoBarra) else Modifier)
+        },
     ) { padding ->
-        NavHost(nav, startDestination = RutaInicio, modifier = Modifier.padding(padding)) {
+        NavHost(
+            nav,
+            startDestination = RutaInicio,
+            modifier = Modifier.padding(padding),
+            enterTransition = entrar,
+            exitTransition = quedarDebajo,
+            popEnterTransition = reaparecer,
+            popExitTransition = salir,
+        ) {
 
             composable<RutaInicio> {
-                InicioScreen(
-                    onIngreso = { nav.navigate(RutaEscaner(ModoEscaner.INGRESO.name)) },
-                    onEgreso = { nav.navigate(RutaEscaner(ModoEscaner.EGRESO.name)) },
-                    onConsultarStock = { nav.navigate(RutaEscaner(ModoEscaner.CONSULTA.name)) },
-                )
+                ConBarra(nav) {
+                    InicioScreen(
+                        onIngreso = { nav.navigate(RutaEscaner(ModoEscaner.INGRESO.name)) },
+                        onEgreso = { nav.navigate(RutaEscaner(ModoEscaner.EGRESO.name)) },
+                        onConsultarStock = { nav.navigate(RutaEscaner(ModoEscaner.CONSULTA.name)) },
+                    )
+                }
             }
 
             composable<RutaHistorial> {
-                HistorialScreen(onMovimiento = { nav.navigate(RutaDetalleMovimiento(it)) }, mostrarMensaje = mostrar)
+                ConBarra(nav) {
+                    HistorialScreen(onMovimiento = { nav.navigate(RutaDetalleMovimiento(it)) }, mostrarMensaje = mostrar)
+                }
             }
 
             composable<RutaInventario> {
-                InventarioScreen(
-                    onEscanear = { nav.navigate(RutaEscaner(ModoEscaner.CONSULTA.name)) },
-                    onArticulo = { nav.navigate(RutaInfoProducto(it)) },
-                )
+                ConBarra(nav) {
+                    InventarioScreen(
+                        onEscanear = { nav.navigate(RutaEscaner(ModoEscaner.CONSULTA.name)) },
+                        onArticulo = { nav.navigate(RutaInfoProducto(it)) },
+                    )
+                }
             }
 
-            composable<RutaEscaner> { e ->
+            composable<RutaEscaner>(enterTransition = entrarEscaner, popExitTransition = salirEscaner) { e ->
                 val modo = ModoEscaner.valueOf(e.toRoute<RutaEscaner>().modo)
                 val vm: EscanerViewModel = viewModel(factory = EzBoxViewModelFactory.escaner(modo))
                 EscanerScreen(
@@ -210,6 +227,21 @@ private fun NavegacionOperario() {
 /** El escáner no queda en la pila: "atrás" desde la vista siguiente vuelve al origen. */
 private fun NavHostController.reemplazarEscaner(ruta: Any) {
     navigate(ruta) { popUpTo<RutaEscaner> { inclusive = true } }
+}
+
+/** Alto de la barra inferior con su divisor, sin contar la barra de navegación del sistema. */
+private val AltoBarra = 81.dp
+
+/**
+ * La barra inferior va dentro de cada pestaña y no en el Scaffold: así, al abrir una vista sin barra
+ * (escáner, cantidad) la pestaña de abajo no cambia de tamaño en medio de la transición.
+ */
+@Composable
+private fun ConBarra(nav: NavHostController, contenido: @Composable () -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        Box(Modifier.weight(1f)) { contenido() }
+        BarraInferior(nav)
+    }
 }
 
 @Composable

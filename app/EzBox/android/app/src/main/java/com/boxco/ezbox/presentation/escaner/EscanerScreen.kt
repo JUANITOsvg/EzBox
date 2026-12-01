@@ -9,9 +9,11 @@ import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -58,6 +60,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -67,13 +70,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.Observer
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import com.boxco.ezbox.data.scanner.BarcodeAnalyzer
 import com.boxco.ezbox.presentation.components.BotonPrimario
 import com.boxco.ezbox.presentation.components.BotonSecundario
 import com.boxco.ezbox.presentation.components.CampoEz
 import com.boxco.ezbox.presentation.components.FormaBoton
+import com.boxco.ezbox.presentation.navigation.EaseOutFuerte
 import com.boxco.ezbox.presentation.theme.EzColor
 import java.util.concurrent.Executors
 
@@ -91,6 +98,11 @@ fun EscanerScreen(
     }
     val pedirPermiso = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { permisoCamara = it }
     var manual by rememberSaveable { mutableStateOf(false) }
+    // La cámara arranca cuando termina la transición de entrada (la vista pasa a RESUMED):
+    // abrirla en medio de la animación traba cuadros.
+    val estadoVista by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    var entradaTerminada by remember { mutableStateOf(false) }
+    LaunchedEffect(estadoVista) { if (estadoVista.isAtLeast(Lifecycle.State.RESUMED)) entradaTerminada = true }
     var codigoManual by rememberSaveable { mutableStateOf("") }
 
     LaunchedEffect(Unit) { if (!permisoCamara) pedirPermiso.launch(Manifest.permission.CAMERA) }
@@ -118,7 +130,7 @@ fun EscanerScreen(
 
             Spacer(Modifier.height(36.dp))
             MarcoEscaner(
-                activo = permisoCamara && ui.noRegistrado == null,
+                activo = permisoCamara && entradaTerminada && ui.noRegistrado == null,
                 onCodigo = vm::onCodigo,
                 onErrorLectura = vm::onErrorLectura,
                 modifier = Modifier.padding(horizontal = 44.dp),
@@ -148,7 +160,12 @@ fun EscanerScreen(
             color = Color.White,
         ) {
             Column(
-                Modifier.navigationBarsPadding().imePadding().padding(horizontal = 24.dp, vertical = 14.dp),
+                Modifier
+                    .navigationBarsPadding()
+                    .imePadding()
+                    // El contenido cambia (lectura, manual, no registrado): la hoja acompaña el alto.
+                    .animateContentSize(tween(240, easing = EaseOutFuerte))
+                    .padding(horizontal = 24.dp, vertical = 14.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box(Modifier.width(44.dp).height(4.dp).background(EzColor.Borde, RoundedCornerShape(2.dp)))
@@ -250,7 +267,21 @@ private fun CamaraConLector(onCodigo: (String) -> Unit, onErrorLectura: () -> Un
     val lifecycleOwner = LocalLifecycleOwner.current
     val onCodigoActual by rememberUpdatedState(onCodigo)
     val onErrorActual by rememberUpdatedState(onErrorLectura)
-    val previewView = remember { PreviewView(context).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
+    val previewView = remember {
+        PreviewView(context).apply {
+            scaleType = PreviewView.ScaleType.FILL_CENTER
+            // TextureView: respeta la opacidad y el desplazamiento de las transiciones (SurfaceView no).
+            implementationMode = PreviewView.ImplementationMode.COMPATIBLE
+        }
+    }
+    // La imagen aparece con un fundido cuando llega el primer cuadro, en lugar de saltar desde negro.
+    var transmitiendo by remember { mutableStateOf(false) }
+    val opacidad by animateFloatAsState(if (transmitiendo) 1f else 0f, tween(220, easing = EaseOutFuerte), label = "camara")
+    DisposableEffect(previewView, lifecycleOwner) {
+        val observador = Observer<PreviewView.StreamState> { transmitiendo = it == PreviewView.StreamState.STREAMING }
+        previewView.previewStreamState.observe(lifecycleOwner, observador)
+        onDispose { previewView.previewStreamState.removeObserver(observador) }
+    }
 
     DisposableEffect(lifecycleOwner) {
         val executor = Executors.newSingleThreadExecutor()
@@ -281,5 +312,5 @@ private fun CamaraConLector(onCodigo: (String) -> Unit, onErrorLectura: () -> Un
             executor.shutdown()
         }
     }
-    AndroidView(factory = { previewView }, modifier = modifier)
+    AndroidView(factory = { previewView }, modifier = modifier.graphicsLayer { alpha = opacidad })
 }
