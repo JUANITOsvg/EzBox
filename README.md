@@ -30,6 +30,15 @@ El repositorio usa una versión adaptada de GitFlow:
 
 El detalle completo está en [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+### Commits y Pull Requests
+
+Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/)
+(`feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`), por ejemplo:
+`feat(scanner): agrega lectura de EAN-13 con ML Kit`.
+
+Todo cambio entra a `develop` mediante Pull Request, con revisión técnica y verificación de alcance junto con la
+Product Owner y el diseñador UX/UI.
+
 
 ## Equipo
 
