@@ -1,6 +1,7 @@
 # Los secretos y direcciones se leen de variables de entorno: no se guardan en el repositorio.
 server:
-  port: 8080
+  # Railway, Render y similares indican el puerto en PORT.
+  port: ${PORT:8080}
 
 spring:
   application:

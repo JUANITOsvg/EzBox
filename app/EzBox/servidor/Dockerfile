@@ -16,4 +16,5 @@ RUN useradd --system --uid 1001 ezbox
 COPY --from=compilacion /src/build/libs/ezbox-servidor-1.0.0.jar app.jar
 USER ezbox
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+# Respeta el límite de memoria del contenedor (planes gratuitos de 512 MB).
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "/app/app.jar"]
