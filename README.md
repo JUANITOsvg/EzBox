@@ -162,6 +162,55 @@ cantidad *DISPONIBLE*. Cinco estados: listado completo, búsqueda filtrada (por 
 (*No hay productos que coincidan con… Probá con el código o escaneá el artículo*), carga y listado con un stock
 negativo resaltado en rojo.
 
+### Movimientos (fila 9)
+
+Pestaña *Historial*, con la fecha del día (*Hoy, 1 de diciembre*) y dos solapas: **Movimientos recientes** y
+**Requiere revisión**. Cada movimiento es una tarjeta con ícono de estado, artículo, código, hora, tipo (ingreso o
+egreso), operario, cantidad con signo (`+2`, `-8`) y una etiqueta de estado:
+
+| Etiqueta | Significado | Color |
+|---|---|---|
+| `SINCRONIZADO` | Confirmado por el servidor | Verde |
+| `PENDIENTE` | Guardado en el dispositivo, falta sincronizar | Ámbar |
+| `REVISIÓN` | Requiere revisión | Ámbar |
+| `RECHAZADO` | El servidor lo rechazó (con el motivo, por ejemplo `ARTICULO_INEXISTENTE`) | Rojo |
+
+Cuando hay movimientos pendientes se muestra el bloque *N movimiento pendiente* ("Sincronización automática
+disponible") con el botón **Sincronizar Ahora**. Doce estados, entre ellos:
+
+* Listado con todos los tipos de movimiento y la solapa *Requiere revisión* con y sin elementos.
+* Sin movimientos todavía (*Registrá un ingreso o egreso desde Inicio*).
+* Sin conexión: el botón *Sincronizar Ahora* se deshabilita y avisa que se enviará al recuperar la conexión.
+* Sincronización en curso (el botón muestra un indicador de carga) y carga de la pantalla.
+* Avisos emergentes tras intentar sincronizar: éxito (*1 sincronizados*), *Sin conexión. Se reintentará
+  automáticamente.*, error del servidor (*El servidor no respondió (500). Se reintentará automáticamente.*) y sesión
+  vencida (*La sesión venció. Volvé a iniciar sesión para sincronizar.*).
+
+### Detalle del movimiento (fila 10)
+
+Se abre al tocar un movimiento (*Información de la operación*). Arriba muestra el banner de estado
+(*Pendiente de sincronización*, *Movimiento sincronizado*, *Requiere revisión* o *RECHAZADO* con su motivo), luego
+la tarjeta del artículo y una grilla con:
+
+| Campo | Ejemplo |
+|---|---|
+| Tipo | Ingreso / Egreso |
+| Cantidad | `+2 unidades`, `−8 unidades` |
+| Fecha de la operación | 1 dic · 18:12 |
+| Recepción en el servidor | `Pendiente` o la fecha de recepción |
+| Operario | Juan Pérez |
+| Dispositivo | `EzBox-B944B1` |
+
+Cinco estados: pendiente, sincronizado, requiere revisión, rechazado (artículo sin código) y carga.
+
+### Criterios de diseño que se repiten
+
+* **Offline-first visible:** el estado de conexión y los movimientos pendientes se muestran en Inicio, Conteo rápido,
+  Buscar stock y Movimientos, siempre con los mismos banners y colores.
+* **Color con significado:** violeta oscuro para acciones y datos principales, verde para lo confirmado, ámbar para lo
+  pendiente o a revisar y rojo para errores y rechazos.
+* **Todos los estados diseñados:** cada pantalla contempla vacío, carga, error y sin conexión, además del caso normal.
+
 ## Flujo de trabajo con Git
 
 El repositorio usa una versión adaptada de GitFlow:
