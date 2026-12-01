@@ -1,11 +1,13 @@
 package com.boxco.ezbox.presentation.navigation
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Home
@@ -214,7 +216,7 @@ private fun NavHostController.reemplazarEscaner(ruta: Any) {
 private fun BarraInferior(nav: NavHostController) {
     val entrada by nav.currentBackStackEntryAsState()
     val destino = entrada?.destination
-    androidx.compose.foundation.layout.Column {
+    Column {
         HorizontalDivider(color = EzColor.Borde)
         NavigationBar(containerColor = Color.White, tonalElevation = 0.dp) {
             pestanias.forEach { p ->
@@ -230,12 +232,12 @@ private fun BarraInferior(nav: NavHostController) {
                     },
                     icon = { Icon(p.icono, contentDescription = null) },
                     label = {
-                        androidx.compose.foundation.layout.Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(p.etiqueta, fontWeight = if (seleccionada) FontWeight.Bold else FontWeight.Normal)
                             // Subrayado de la pestaña activa, como en el prototipo.
-                            androidx.compose.foundation.layout.Box(
+                            Box(
                                 Modifier.padding(top = 4.dp).size(width = 32.dp, height = 3.dp)
-                                    .background(if (seleccionada) EzColor.Ciruela else Color.Transparent, androidx.compose.foundation.shape.RoundedCornerShape(2.dp)),
+                                    .background(if (seleccionada) EzColor.Ciruela else Color.Transparent, RoundedCornerShape(2.dp)),
                             )
                         }
                     },

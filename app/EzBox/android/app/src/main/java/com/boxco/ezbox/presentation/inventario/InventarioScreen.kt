@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ViewInAr
 import androidx.compose.material.icons.outlined.QrCodeScanner
@@ -67,7 +68,7 @@ fun InventarioScreen(
                     leading = { Icon(Icons.Outlined.Search, null, tint = EzColor.TextoSuave) },
                     trailing = {
                         Box(
-                            Modifier.padding(end = 6.dp).size(44.dp).background(EzColor.Lavanda, androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
+                            Modifier.padding(end = 6.dp).size(44.dp).background(EzColor.Lavanda, RoundedCornerShape(10.dp))
                                 .clickable(onClick = onEscanear),
                             contentAlignment = Alignment.Center,
                         ) { Icon(Icons.Outlined.QrCodeScanner, contentDescription = "Escanear código", tint = EzColor.Ciruela) }

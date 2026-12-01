@@ -23,10 +23,7 @@ object EzBoxViewModelFactory {
     /** ViewModels sin argumentos de navegación. */
     val Factory: ViewModelProvider.Factory = viewModelFactory {
         initializer { LoginViewModel(c().iniciarSesion) }
-        initializer {
-            val c = c()
-            SesionViewModel(c.authRepository, c.movimientoRepository, c.syncRepository, c.connectivity, c.sincronizarMovimientos, c.cerrarSesion)
-        }
+        initializer { SesionViewModel(c().authRepository) }
         initializer { val c = c(); InicioViewModel(c.authRepository, c.consultarHistorial, c.connectivity, c.cerrarSesion, c.clock) }
         initializer { val c = c(); HistorialViewModel(c.consultarHistorial, c.connectivity, c.sincronizarMovimientos) }
         initializer { val c = c(); InventarioViewModel(c.consultarStock, c.syncRepository) }
