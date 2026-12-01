@@ -134,6 +134,34 @@ entero mayor que 0*), banner de *Modo Offline*, egreso con **stock insuficiente*
 Última sincronización: 01/12/2026 18:12*), envío en curso (el botón muestra un indicador de carga), pantalla de
 carga y artículo no encontrado.
 
+### Conteo rápido (fila 6)
+
+Resultado de escanear un artículo con el propósito *Consultar stock*. Muestra la etiqueta *Producto identificado*,
+el nombre del artículo y una tarjeta destacada **Stock disponible** (en rojo si es negativo, por ejemplo `-1`).
+Debajo hay cuatro datos: *Confirmado por el servidor*, *Pendientes*, *Última sincronización* y *Último movimiento*.
+Luego, *¿Qué querés hacer?* con los botones *Ingreso*, *Egreso* y *Ver información*.
+
+Al pie aparece un banner según el caso: *Cantidad actualizada* (verde), *Incluye movimientos pendientes* o
+*Sin conexión* (ámbar). Siete estados: stock confirmado sin pendientes, con +2 pendientes online, con pendientes sin
+conexión, stock negativo, artículo sin movimientos, carga y artículo que todavía no está en el catálogo del
+dispositivo (*Sincronizá y volvé a intentar*).
+
+### Información del producto (fila 7)
+
+Ficha de inventario de un artículo: tarjeta con nombre y código, bloque violeta con **Stock total** y
+**Confirmado**, y la sección *Datos del producto* (código, descripción, pendientes y última sincronización). Cierra
+con el *Último movimiento* (por ejemplo *Ingreso · 2 unidades*, con operario y hora) o el texto *Todavía no hay
+movimientos de este artículo*, y los botones *Ingreso* y *Egreso*. Cinco estados: sin pendientes, con un movimiento
+sin sincronizar, sin movimientos, carga y artículo no encontrado en el dispositivo.
+
+### Buscar stock (fila 8)
+
+Pestaña *Inventario*: buscador por nombre o código (con acceso al escáner), el conteo de resultados
+(*6 productos encontrados*) y la fecha de *Última sincronización*. Cada resultado es una tarjeta de artículo con su
+cantidad *DISPONIBLE*. Cinco estados: listado completo, búsqueda filtrada (por ejemplo *Caja*), sin resultados
+(*No hay productos que coincidan con… Probá con el código o escaneá el artículo*), carga y listado con un stock
+negativo resaltado en rojo.
+
 ## Flujo de trabajo con Git
 
 El repositorio usa una versión adaptada de GitFlow:
