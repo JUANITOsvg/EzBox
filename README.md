@@ -17,6 +17,19 @@
 * **Base de Datos:** Room
 * **Escáner:** Google ML Kit / CameraX
 
+## Flujo de trabajo con Git
+
+El repositorio usa una versión adaptada de GitFlow:
+
+| Rama | Uso |
+|---|---|
+| `main` | Entregas oficiales e hitos del cuatrimestre (protegida) |
+| `develop` | Integración continua: acá se consolida el código validado |
+| `feature/*` | Una tarea, pantalla o módulo por rama, creada desde `develop` |
+| `fix/*` | Correcciones puntuales detectadas durante la integración |
+
+El detalle completo está en [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 
 ## Equipo
 
