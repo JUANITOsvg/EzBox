@@ -103,6 +103,37 @@ Ocho estados:
 
 La barra inferior (*Inicio*, *Historial*, *Inventario*) está presente en todas las pantallas principales.
 
+### Escáner (fila 4)
+
+Pantalla a pantalla completa con fondo oscuro, marco de enfoque con línea de escaneo y la leyenda *Centrá el código
+en el marco*. El título indica el propósito del escaneo: *Escanear ingreso*, *Escanear egreso* o *Consultar stock*.
+Abajo hay una hoja con *Apuntá al código de barras o QR* ("La lectura se realizará automáticamente") y el botón
+*Ingresar Manualmente*. Doce estados:
+
+* **Escaneo en curso** para cada uno de los tres propósitos (ingreso, egreso y consulta).
+* **Sin permiso de cámara:** aviso *Sin permiso de cámara. Podés ingresar el código manualmente.*
+* **Ingreso manual:** la hoja pasa a *Ingresar código* con un campo de texto, el botón *Buscar* (deshabilitado
+  mientras el campo está vacío) y el enlace *Volver a escanear*. Se muestra vacía (en ingreso) y con un código
+  completado en ingreso, egreso y consulta.
+* **Artículo no registrado:** mensaje en rojo con el código leído y el botón *Escanear de nuevo*.
+* **Lectura fallida:** aviso en ámbar indicando que no se pudo leer el código.
+* **Buscando:** la hoja muestra que se está buscando el artículo.
+
+### Ingreso y egreso de stock (fila 5)
+
+Pantalla con cabecera violeta (*Ingreso de stock* o *Egreso de stock*, con la leyenda *Código identificado*) que
+sigue a la lectura del código. Muestra:
+
+* La etiqueta *Producto encontrado*, el nombre del artículo y su código y descripción (por ejemplo *Caja de cartón
+  40x30x30* o *Notebook Lenovo V15*).
+* El selector **Cantidad a ingresar / egresar**, con botones `−` y `+` y el valor en *unidades*.
+* El *Stock actual* del artículo, el botón *Confirmar ingreso* o *Confirmar egreso* y la acción *Cancelar*.
+
+Estados contemplados: cantidad en 0, cantidad válida, error de validación en rojo (*La cantidad debe ser un número
+entero mayor que 0*), banner de *Modo Offline*, egreso con **stock insuficiente** (*Stock insuficiente. Disponible: 2.
+Última sincronización: 01/12/2026 18:12*), envío en curso (el botón muestra un indicador de carga), pantalla de
+carga y artículo no encontrado.
+
 ## Flujo de trabajo con Git
 
 El repositorio usa una versión adaptada de GitFlow:
