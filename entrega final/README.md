@@ -7,6 +7,7 @@ Esta carpeta reúne todos los entregables del proyecto.
 | `EzBox - Entrega Final.pdf` | Documento final del proyecto |
 | `apk/EzBox-emulador.apk` | App compilada para el emulador de Android Studio (servidor en `http://10.0.2.2:8080/`) |
 | `apk/EzBox-telefono-usb.apk` | App compilada para un teléfono conectado por USB (servidor en `http://127.0.0.1:8080/` vía `adb reverse`) |
+| `demo entrega final.mp4` | Video de demostración |
 
 La URL del servidor queda fija al compilar la app. Por eso hay dos APK: elegir la que corresponda al dispositivo.
 Ambas son compilaciones *debug* (versión 1.0, `com.boxco.ezbox`), firmadas con la clave de depuración.
