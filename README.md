@@ -6,6 +6,17 @@ hay red. Los conflictos entre dispositivos se resuelven en el servidor.
 
 Los entregables (documento final, APK, guía de instalación y video de demostración) están en [`entrega final/`](entrega%20final/).
 
+## Problema
+
+En muchos depósitos los movimientos de mercadería se anotan en papel o el operario tiene que ir hasta una
+computadora para cargarlos. Eso duplica el trabajo, genera errores de carga y diferencias entre el stock registrado
+y el real, y hace difícil seguir cada movimiento. EzBox permite registrar cada ingreso o egreso con el celular, en el
+lugar y en el momento en que ocurre.
+
+El único usuario es el operario: trabaja de pie y en movimiento, muchas veces con una mano ocupada, y el Wi-Fi del
+depósito puede ser intermitente. Por eso la app prioriza el escaneo sobre el tipeo, pocos pasos y botones grandes, y
+sigue funcionando sin conexión.
+
 ## Repositorio
 
 | Ruta | Contenido |
