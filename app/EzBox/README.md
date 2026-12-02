@@ -77,7 +77,7 @@ docker compose ps                 # db y servidor: running (healthy)
   compilación, o compilar con `cd servidor && ./gradlew bootJar` en el equipo.
 - `db/init.sql` se ejecuta solo la primera vez que se crea el volumen. Para volver a cargar los datos:
   `docker compose down -v && docker compose up --build`.
-- Para la prueba de sesión vencida (R5 / P13) usar `EZBOX_JWT_VIGENCIA=1m` en `.env`.
+- Para la prueba de sesión vencida (R5 / P13) usar `EZBOX_JWT_VIGENCIA=30s` en `.env`.
 
 Usuarios de prueba (contraseña de todos: `ezbox123`):
 
