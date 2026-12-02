@@ -91,6 +91,20 @@ o manual.
 | RNF07 Tolerancia a fallos | Ningún movimiento se pierde ante cortes de red o del servidor | Cumple |
 | RNF08 Tiempo de sincronización | 30 pendientes sincronizados en 5 s o menos | Cumple en JVM: 458–581 ms |
 
+## Riesgos técnicos
+
+| Riesgo | Estado |
+|---|---|
+| R1 La lectura de códigos falla con poca luz, códigos dañados o a distancia | Decodificación validada en el emulador; pendiente con cámara real (ver limitaciones) |
+| R2 Un corte durante la sincronización pierde o duplica movimientos | Validado: 0 perdidos y 0 duplicados |
+| R3 Dos dispositivos sin conexión dejan un stock incorrecto | Validado: stock final −1 y el último egreso marcado para revisión |
+| R4 Los movimientos se pierden al cerrar la app o reiniciar | Validado: 5 de 5 conservados |
+| R5 Un token vencido sin conexión bloquea la sincronización | Validado con vencimiento a los 30 s |
+| R6 La API puede usarse sin sesión | Validado: 401 sin token, vencido o alterado |
+| R7 La sincronización no cumple el tiempo esperado | Validado en JVM: 30 pendientes en menos de 0,6 s |
+| R8 Lotes simultáneos pierden una actualización de stock | Validado: stock igual a la suma exacta en todas las repeticiones |
+| R9 La app no se comunica con el servidor de desarrollo | Validado desde el emulador y desde un teléfono físico |
+
 Casos de prueba, riesgos y mediciones en [`RESULTADOS.md`](app/EzBox/docs/RESULTADOS.md).
 
 ## Decisiones relevantes
