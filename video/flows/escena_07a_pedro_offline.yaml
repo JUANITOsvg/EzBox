@@ -1,0 +1,55 @@
+# Generado por video/scripts/generar_flows.py — no editar a mano.
+appId: com.boxco.ezbox
+name: "Escena 07a · Pedro (teléfono) sin red saca 6 cajas: válido para lo que conoce (stock 7)"
+---
+- extendedWaitUntil: { visible: "Actividad de hoy", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/start?serial=ZY22KSCPZF&name=escena_07a')}
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1500 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=sin%20red')}
+- evalScript: ${http.get('http://127.0.0.1:7777/reverse/off?serial=ZY22KSCPZF')}
+- evalScript: ${http.get('http://127.0.0.1:7777/airplane/on?serial=ZY22KSCPZF')}
+- extendedWaitUntil: { visible: "Offline", timeout: 20000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 2000 } }
+- extendedWaitUntil: { visible: "Egreso de Stock", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=toque%3A%20Egreso%20de%20Stock')}
+- tapOn: "Egreso de Stock"
+- extendedWaitUntil: { visible: "Ingresar Manualmente", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 1500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 800 } }
+- extendedWaitUntil: { visible: "Ingresar Manualmente", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=toque%3A%20Ingresar%20Manualmente')}
+- tapOn: "Ingresar Manualmente"
+- extendedWaitUntil: { visible: "Ingresar código", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- extendedWaitUntil: { visible: "Ej. 7798123456783", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=toque%3A%20Ej.%207798123456783')}
+- tapOn: "Ej. 7798123456783"
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=escribe%3A%207790001000019')}
+- inputText: "7790001000019"
+- waitForAnimationToEnd: { timeout: 1500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 800 } }
+- extendedWaitUntil: { visible: "Buscar", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=toque%3A%20Buscar')}
+- tapOn: "Buscar"
+- extendedWaitUntil: { visible: "Caja de cartón 40x30x30", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1500 } }
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=escribe%3A%206')}
+- inputText: "6"
+- waitForAnimationToEnd: { timeout: 1500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1000 } }
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=confirma%20con%20el%20teclado')}
+- pressKey: Enter
+- extendedWaitUntil: { visible: "Actividad de hoy", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 3500 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/stop?serial=ZY22KSCPZF&name=escena_07a')}

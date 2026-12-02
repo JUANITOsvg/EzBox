@@ -1,0 +1,83 @@
+# Generado por video/scripts/generar_flows.py — no editar a mano.
+appId: com.boxco.ezbox
+name: "Escena 01 · Acceso (RF01): primer inicio sin red, error y login"
+---
+- evalScript: ${http.get('http://127.0.0.1:7777/airplane/on?serial=emulator-5554')}
+- setClipboard: "EzBox"
+- launchApp:
+    clearState: true
+    permissions: { camera: allow }
+- extendedWaitUntil: { visible: "Iniciar sesión", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/start?serial=emulator-5554&name=escena_01')}
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1500 } }
+- extendedWaitUntil: { visible: "nombre@empresa.com", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20nombre%40empresa.com')}
+- tapOn: "nombre@empresa.com"
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=escribe%3A%20juan.perez%40ezbox.com')}
+- inputText: "juan.perez@ezbox.com"
+- waitForAnimationToEnd: { timeout: 1500 }
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=siguiente%20campo')}
+- pressKey: Enter
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=escribe%3A%20ezbox123')}
+- inputText: "ezbox123"
+- waitForAnimationToEnd: { timeout: 1500 }
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=cierra%20el%20teclado')}
+- pressKey: Enter
+- runFlow: { file: comun/pausa.yaml, env: { MS: 700 } }
+- extendedWaitUntil: { visible: "Ingresar como operario", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Ingresar%20como%20operario')}
+- tapOn: "Ingresar como operario"
+- extendedWaitUntil: { visible: "Se requiere conexión con el servidor para iniciar sesión", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 3500 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=vuelve%20la%20red')}
+- evalScript: ${http.get('http://127.0.0.1:7777/airplane/off?serial=emulator-5554')}
+- runFlow: { file: comun/pausa.yaml, env: { MS: 2500 } }
+- extendedWaitUntil: { visible: "Contraseña", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20contrase%C3%B1a')}
+- tapOn: { point: "40%,70%" }
+- eraseText: 12
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=escribe%3A%20ezbox321')}
+- inputText: "ezbox321"
+- waitForAnimationToEnd: { timeout: 1500 }
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=cierra%20el%20teclado')}
+- pressKey: Enter
+- runFlow: { file: comun/pausa.yaml, env: { MS: 700 } }
+- extendedWaitUntil: { visible: "Ingresar como operario", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Ingresar%20como%20operario')}
+- tapOn: "Ingresar como operario"
+- extendedWaitUntil: { visible: "Correo o contraseña incorrectos, o usuario inactivo", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 3500 } }
+- extendedWaitUntil: { visible: "Contraseña", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20contrase%C3%B1a')}
+- tapOn: { point: "40%,70%" }
+- eraseText: 12
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=escribe%3A%20ezbox123')}
+- inputText: "ezbox123"
+- waitForAnimationToEnd: { timeout: 1500 }
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=cierra%20el%20teclado')}
+- pressKey: Enter
+- runFlow: { file: comun/pausa.yaml, env: { MS: 700 } }
+- extendedWaitUntil: { visible: "Ingresar como operario", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Ingresar%20como%20operario')}
+- tapOn: "Ingresar como operario"
+- extendedWaitUntil: { visible: "Actividad de hoy", timeout: 30000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 3500 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/stop?serial=emulator-5554&name=escena_01')}

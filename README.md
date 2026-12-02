@@ -3,6 +3,11 @@
 **EzBox** es una aplicación móvil nativa para Android diseñada para la gestión rápida y eficiente de inventario y control de stock, integrando escaneo de códigos de barras y almacenamiento local para un funcionamiento *offline-first*.
 
 
+## Entregables
+
+Todos los entregables del proyecto se encuentran en la carpeta [`entrega final/`](entrega%20final/).
+
+
 ## Funcionalidades Principales
 
 * **Gestión de Inventario:** Alta, modificación y control general de productos y categorías.
@@ -23,7 +28,7 @@ El diseño de las pantallas vive en Figma y es la referencia visual para el desa
 
 * **Prototipo:** [EzBox en Figma](https://www.figma.com/proto/fnn6acapUgBSw99g7ezTnu/EzBox?node-id=6-319)
   (hace falta permiso de vista sobre el archivo).
-* **Exportación en el repositorio:** [`Figma/EzBox-vistas.png`](Figma/EzBox-vistas.png), una imagen con todos los
+* **Exportación en el repositorio:** [`figma/EzBox-vistas.png`](figma/EzBox-vistas.png), una imagen con todos los
   frames del archivo.
 
 ### Cómo leer el archivo de diseño

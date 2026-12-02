@@ -1,0 +1,34 @@
+# Generado por video/scripts/generar_flows.py — no editar a mano.
+appId: com.boxco.ezbox
+name: "Preparación · Dispositivo B (teléfono) con la sesión de Pedro"
+---
+- setClipboard: "EzBox"
+- launchApp:
+    clearState: true
+    permissions: { camera: allow }
+- extendedWaitUntil: { visible: "Iniciar sesión", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- extendedWaitUntil: { visible: "nombre@empresa.com", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=toque%3A%20nombre%40empresa.com')}
+- tapOn: "nombre@empresa.com"
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=escribe%3A%20pedro.gomez%40ezbox.com')}
+- inputText: "pedro.gomez@ezbox.com"
+- waitForAnimationToEnd: { timeout: 1500 }
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=siguiente')}
+- pressKey: Enter
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=escribe%3A%20ezbox123')}
+- inputText: "ezbox123"
+- waitForAnimationToEnd: { timeout: 1500 }
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=cierra')}
+- pressKey: Enter
+- extendedWaitUntil: { visible: "Ingresar como operario", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=toque%3A%20Ingresar%20como%20operario')}
+- tapOn: "Ingresar como operario"
+- extendedWaitUntil: { visible: "Actividad de hoy", timeout: 30000 }
+- waitForAnimationToEnd: { timeout: 2500 }
