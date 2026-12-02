@@ -4,13 +4,13 @@ Aplicación Android para registrar ingresos y egresos de stock escaneando el có
 Funciona sin conexión: los movimientos se guardan en el dispositivo y se sincronizan con un servidor central cuando
 hay red. Los conflictos entre dispositivos se resuelven en el servidor.
 
-Los entregables (documento final, APK y guía de instalación) están en [`entrega final/`](entrega%20final/).
+Los entregables (documento final, APK, guía de instalación y video de demostración) están en [`entrega final/`](entrega%20final/).
 
 ## Repositorio
 
 | Ruta | Contenido |
 |---|---|
-| [`entrega final/`](entrega%20final/) | Documento final, APK e instrucciones de instalación |
+| [`entrega final/`](entrega%20final/) | Documento final, APK, instrucciones de instalación y video de demostración |
 | [`app/EzBox/`](app/EzBox/) | App Android, servidor, base de datos, pruebas y su documentación técnica |
 | [`graphs/`](graphs/) | Diagramas de arquitectura (Excalidraw) |
 | [`figma/`](figma/) | Diseño UX/UI |
