@@ -38,15 +38,13 @@ navegador: un error 401 vacío es la respuesta correcta.
 
 ## 3. Instalar la app
 
-Los comandos de `adb install` se ejecutan desde la raíz del repositorio (`EzBox/`).
-
 ### Opción A: emulador
 
 1. Encender un emulador desde Android Studio (Device Manager).
 2. Instalar la APK:
 
    ```bash
-   adb install -r "entrega final/apk/EzBox-emulador.apk"
+   adb install -r "apk/EzBox-emulador.apk"
    ```
 
    También se puede arrastrar el archivo sobre la ventana del emulador.
@@ -65,7 +63,7 @@ El emulador accede al servidor del equipo en `10.0.2.2`, así que no hace falta 
 3. Instalar la APK:
 
    ```bash
-   adb install -r "entrega final/apk/EzBox-telefono-usb.apk"
+   adb install -r "apk/EzBox-telefono-usb.apk"
    ```
 
 - La redirección de `adb reverse` se pierde al desconectar el cable o reiniciar `adb`. Si la app no conecta,

@@ -1,0 +1,383 @@
+1
+00:00:01,000 --> 00:00:06,652
+MAITE: Hola, somos BoxCo y esto es EzBox, Inventario Simple. Soy Maite, Product Owner.
+
+2
+00:00:09,000 --> 00:00:12,478
+MAITE: Partimos de un problema, no de una tecnología.
+
+3
+00:00:12,478 --> 00:00:20,739
+MAITE: En muchos depósitos los movimientos se anotan en papel, o en una computadora que está lejos de la mercadería.
+
+4
+00:00:20,739 --> 00:00:23,783
+MAITE: El operario hace el trabajo dos veces:
+
+5
+00:00:23,783 --> 00:00:28,130
+MAITE: anota en el lugar y después lo pasa al sistema.
+
+6
+00:00:28,130 --> 00:00:36,826
+MAITE: En el medio aparecen errores de carga, diferencias entre el stock registrado y el real, y se pierde la trazabilidad:
+
+7
+00:00:36,826 --> 00:00:40,304
+MAITE: después nadie sabe quién movió qué, ni cuándo.
+
+8
+00:00:51,000 --> 00:00:53,174
+MAITE: Nuestro usuario es el operario.
+
+9
+00:00:53,174 --> 00:01:02,739
+MAITE: Trabaja de pie y en movimiento, muchas veces con una mano ocupada o con guantes, y registra en interacciones de pocos segundos.
+
+10
+00:01:02,739 --> 00:01:05,348
+MAITE: Además, el Wi-Fi del depósito falla:
+
+11
+00:01:05,348 --> 00:01:10,130
+MAITE: las estructuras metálicas y las zonas sin cobertura cortan la conexión.
+
+12
+00:01:10,130 --> 00:01:13,609
+MAITE: Por eso la solución tiene que ser móvil:
+
+13
+00:01:13,609 --> 00:01:17,087
+MAITE: hay que llevar el sistema a la mercadería.
+
+14
+00:01:17,087 --> 00:01:24,913
+MAITE: El celular aporta la cámara para escanear, almacenamiento local para seguir sin red y sincronización en segundo plano.
+
+15
+00:01:41,000 --> 00:01:47,087
+MAITE: Nuestra propuesta se resume así. Problema: registrar en papel es lento y genera errores.
+
+16
+00:01:47,087 --> 00:01:49,696
+MAITE: Usuario: el operario en movimiento. Solución:
+
+17
+00:01:49,696 --> 00:01:54,478
+MAITE: escanear, registrar en el momento, funcionar sin conexión y sincronizar. Valor:
+
+18
+00:01:54,478 --> 00:01:59,696
+MAITE: menos tiempo, menos errores y un historial confiable. Analizamos BoxHero y Sortly:
+
+19
+00:01:59,696 --> 00:02:04,043
+MAITE: son buenas plataformas, pero mezclan la gestión con el registro.
+
+20
+00:02:04,043 --> 00:02:14,478
+MAITE: EzBox apuesta a un circuito corto, con un solo perfil, que funciona sin conexión y con un precio pensado para PyMEs y organizaciones sociales.
+
+21
+00:02:31,000 --> 00:02:36,652
+MAITE: El alcance es acotado a propósito: preferimos un producto chico, coherente y completo.
+
+22
+00:02:36,652 --> 00:02:45,348
+MAITE: Dejamos afuera compras y ventas, el rol administrador, los reportes y el IoT, que quedan en la hoja de ruta.
+
+23
+00:02:45,348 --> 00:02:50,130
+MAITE: Entran cuatro requisitos funcionales. RF01: iniciar sesión contra el servidor. RF02:
+
+24
+00:02:50,130 --> 00:02:56,217
+MAITE: registrar ingresos y egresos escaneando el código. RF03: consultar el stock y el historial.
+
+25
+00:02:56,217 --> 00:02:59,261
+MAITE: RF04: registrar sin conexión y sincronizar después.
+
+26
+00:02:59,261 --> 00:03:03,174
+MAITE: Cada criterio de aceptación se convirtió en una prueba.
+
+27
+00:03:03,174 --> 00:03:06,217
+MAITE: Ahora Tomás les muestra cómo se usa.
+
+28
+00:03:21,000 --> 00:03:24,478
+TOMÁS: Soy Tomás, diseñador UX/UI. El flujo principal es:
+
+29
+00:03:24,478 --> 00:03:28,826
+TOMÁS: elegir ingreso o egreso, escanear, indicar la cantidad y confirmar.
+
+30
+00:03:28,826 --> 00:03:34,478
+TOMÁS: Son cuatro interacciones, y el requisito de usabilidad fija un máximo de cinco.
+
+31
+00:03:34,478 --> 00:03:37,522
+TOMÁS: Diseñamos para alguien con guantes y apurado:
+
+32
+00:03:37,522 --> 00:03:41,435
+TOMÁS: botones grandes, jerarquía clara y reconocimiento antes que recuerdo.
+
+33
+00:03:41,435 --> 00:03:44,478
+TOMÁS: Y el diseño contempla los finales alternativos:
+
+34
+00:03:44,478 --> 00:03:50,565
+TOMÁS: código no reconocido, cantidad inválida, egreso mayor al stock y primer inicio sin conexión.
+
+35
+00:04:06,000 --> 00:04:11,652
+TOMÁS: La primera vez hace falta conexión, y la app lo avisa con claridad.
+
+36
+00:04:11,652 --> 00:04:15,565
+TOMÁS: Si la contraseña es incorrecta, el mensaje lo dice.
+
+37
+00:04:15,565 --> 00:04:19,913
+TOMÁS: Con los datos correctos entra, y la sesión queda guardada.
+
+38
+00:04:26,000 --> 00:04:29,913
+TOMÁS: El operario toca Egreso y se abre el escáner.
+
+39
+00:04:29,913 --> 00:04:35,565
+TOMÁS: Apunta a la caja y la cámara la reconoce sola, sin escribir nada.
+
+40
+00:04:35,565 --> 00:04:41,217
+TOMÁS: La cantidad arranca vacía y con el cursor listo: pone 3 y confirma.
+
+41
+00:04:41,217 --> 00:04:42,522
+TOMÁS: Son cuatro interacciones.
+
+42
+00:04:42,522 --> 00:04:53,391
+TOMÁS: El stock pasó de 10 a 7, y el movimiento ya figura sincronizado en el historial, con quién lo hizo, cuándo y desde qué dispositivo.
+
+43
+00:05:06,000 --> 00:05:10,783
+TOMÁS: Ahora un error típico: alguien escribe 11 en lugar de 1.
+
+44
+00:05:10,783 --> 00:05:17,739
+TOMÁS: La app bloquea el egreso y muestra cuánto hay disponible y cuándo fue la última sincronización.
+
+45
+00:05:17,739 --> 00:05:22,957
+TOMÁS: Si el código no está en el catálogo, informa «Artículo no registrado».
+
+46
+00:05:22,957 --> 00:05:28,609
+TOMÁS: Y si se rechaza el permiso de cámara, la app no se cierra:
+
+47
+00:05:28,609 --> 00:05:30,348
+TOMÁS: ofrece el ingreso manual.
+
+48
+00:05:41,000 --> 00:05:47,957
+TOMÁS: Desde Inventario se ve el stock de cada artículo, con sus pendientes y la última sincronización.
+
+49
+00:05:47,957 --> 00:05:53,609
+TOMÁS: El historial muestra primero lo más reciente, con el operario y el estado.
+
+50
+00:05:53,609 --> 00:05:59,696
+TOMÁS: Los movimientos no se editan ni se borran: una corrección es un movimiento nuevo.
+
+51
+00:06:11,000 --> 00:06:14,913
+TOMÁS: Ahora el operario entra en una zona sin señal.
+
+52
+00:06:14,913 --> 00:06:18,826
+TOMÁS: La app avisa que está offline y sigue igual:
+
+53
+00:06:18,826 --> 00:06:24,043
+TOMÁS: registra un egreso de 3 y el stock baja a 4, pendiente.
+
+54
+00:06:24,043 --> 00:06:27,957
+TOMÁS: Aunque se cierre la app, el pendiente sigue ahí.
+
+55
+00:06:27,957 --> 00:06:33,174
+TOMÁS: ¿Y si otra persona movió la misma caja? Eso lo explica Juan.
+
+56
+00:06:41,000 --> 00:06:44,043
+JUAN: Soy Juan, el desarrollador. Esto es offline-first:
+
+57
+00:06:44,043 --> 00:06:53,174
+JUAN: todo movimiento se guarda primero en Room, con un UUID generado en el teléfono y estado pendiente, haya red o no.
+
+58
+00:06:53,174 --> 00:06:55,783
+JUAN: La app nunca espera al servidor.
+
+59
+00:06:57,500 --> 00:07:02,175
+JUAN: Ahora Pedro, en otro dispositivo y sin red, saca 6 cajas.
+
+60
+00:07:02,175 --> 00:07:04,300
+JUAN: Su egreso también queda pendiente.
+
+61
+00:07:04,600 --> 00:07:08,935
+JUAN: Para su teléfono es válido, porque conocía un stock de 7:
+
+62
+00:07:08,935 --> 00:07:11,300
+JUAN: no sabe lo que hizo Juan.
+
+63
+00:07:11,600 --> 00:07:15,078
+JUAN: Cuando vuelve la red, WorkManager envía los pendientes.
+
+64
+00:07:15,378 --> 00:07:18,800
+JUAN: Los dispositivos mandan movimientos, nunca el stock final,
+
+65
+00:07:19,100 --> 00:07:24,100
+JUAN: así que el servidor suma: 7 menos 3 menos 6 da menos 2.
+
+66
+00:07:24,400 --> 00:07:28,922
+JUAN: El servidor no rechaza ese egreso, porque la mercadería ya salió:
+
+67
+00:07:28,922 --> 00:07:31,800
+JUAN: lo acepta y lo marca para revisión.
+
+68
+00:07:32,100 --> 00:07:39,000
+JUAN: La app previene lo que sabe que está mal; el servidor registra lo que ocurrió y lo señala.
+
+69
+00:07:41,000 --> 00:07:47,522
+JUAN: La app sigue MVVM con Clean Architecture, en tres capas que se prueban por separado.
+
+70
+00:07:48,000 --> 00:07:48,435
+JUAN: Presentación:
+
+71
+00:07:48,435 --> 00:07:56,696
+JUAN: pantallas en Compose y ViewModels que exponen el estado con StateFlow, así la pantalla solo dibuja lo que recibe.
+
+72
+00:07:57,000 --> 00:07:57,435
+JUAN: Dominio:
+
+73
+00:07:57,435 --> 00:08:04,826
+JUAN: Kotlin puro, con casos de uso como RegistrarMovimiento, donde vive la regla del egreso, probada sin celular.
+
+74
+00:08:07,000 --> 00:08:07,427
+JUAN: Datos:
+
+75
+00:08:07,427 --> 00:08:13,400
+JUAN: repositorios sobre Room, DataStore y la API, que esconden de dónde viene cada dato.
+
+76
+00:08:13,700 --> 00:08:16,000
+JUAN: Room, porque los datos son relacionales.
+
+77
+00:08:16,300 --> 00:08:18,039
+JUAN: DataStore, para la sesión.
+
+78
+00:08:18,600 --> 00:08:21,643
+JUAN: WorkManager, porque espera la red y reintenta.
+
+79
+00:08:22,500 --> 00:08:26,848
+JUAN: ML Kit con CameraX, porque lee los códigos sin conexión.
+
+80
+00:08:31,000 --> 00:08:36,652
+JUAN: El servidor usa Spring Boot y PostgreSQL, y se levanta con Docker Compose.
+
+81
+00:08:37,500 --> 00:08:38,370
+JUAN: Tres decisiones:
+
+82
+00:08:38,370 --> 00:08:45,761
+JUAN: el UUID único vuelve idempotente el envío, y un reenvío vuelve como duplicado, sin sumar dos veces.
+
+83
+00:08:47,000 --> 00:08:54,800
+JUAN: El stock se actualiza con un UPDATE atómico que devuelve el saldo nuevo, así dos lotes no se pisan.
+
+84
+00:08:55,100 --> 00:08:59,883
+JUAN: Y el usuario sale del token: sin token válido, responde 401.
+
+85
+00:08:59,883 --> 00:09:03,361
+JUAN: Ningún dispositivo puede registrar a nombre de otro.
+
+86
+00:09:06,000 --> 00:09:09,043
+JUAN: Pasan cincuenta y nueve pruebas, sin fallas.
+
+87
+00:09:11,000 --> 00:09:15,800
+JUAN: Cortando la red a mitad del envío: cero perdidos y cero duplicados.
+
+88
+00:09:16,100 --> 00:09:20,029
+JUAN: Con 12 hilos en paralelo, el stock final dio exacto siempre.
+
+89
+00:09:20,329 --> 00:09:25,981
+JUAN: Sincronizar 30 movimientos tarda alrededor de medio segundo, con un límite de cinco:
+
+90
+00:09:25,981 --> 00:09:27,720
+JUAN: diez veces por debajo.
+
+91
+00:09:28,020 --> 00:09:33,237
+JUAN: Queda pendiente el lote de códigos impresos y el despliegue con HTTPS.
+
+92
+00:09:33,237 --> 00:09:36,281
+JUAN: Son tareas de despliegue, no del producto.
+
+93
+00:09:41,000 --> 00:09:44,913
+JUAN: EzBox lleva el registro a donde está la mercadería:
+
+94
+00:09:44,913 --> 00:09:47,957
+JUAN: cuatro toques, con guantes y sin señal.
+
+95
+00:09:49,000 --> 00:09:53,783
+JUAN: Somos Maite, Tomás y Juan, de BoxCo, y esto fue EzBox.
+
+96
+00:09:54,500 --> 00:09:54,935
+JUAN: Gracias.

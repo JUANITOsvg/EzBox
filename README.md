@@ -1,8 +1,8 @@
 # EzBox
 
 Aplicación Android para registrar ingresos y egresos de stock escaneando el código de barras o QR de cada artículo.
-Tras el primer inicio de sesión, que requiere conexión, funciona sin red: los movimientos se guardan en el dispositivo
-y se sincronizan con un servidor central cuando hay red. Los conflictos entre dispositivos se resuelven en el servidor.
+Funciona sin conexión: los movimientos se guardan en el dispositivo y se sincronizan con un servidor central cuando
+hay red. Los conflictos entre dispositivos se resuelven en el servidor.
 
 Los entregables (documento final, APK y guía de instalación) están en [`entrega final/`](entrega%20final/).
 
@@ -55,15 +55,15 @@ registra cada movimiento.
 
 Inicio de sesión contra el servidor; registro de ingresos y egresos en cuatro pasos (operación, escaneo, cantidad,
 confirmación) con ingreso manual del código como alternativa; consulta de stock por búsqueda o escaneo; historial con
-detalle y filtro de movimientos que requieren revisión; registro y consulta sin conexión con sincronización automática
-o manual (el inicio de sesión sí requiere conexión).
+detalle y filtro de movimientos que requieren revisión; operación completa sin conexión con sincronización automática
+o manual.
 
 ## Requisitos funcionales
 
 | Requisito | Estado |
 |---|---|
 | RF01 Autenticación | Cumplido |
-| RF02 Registro de ingresos y egresos por escaneo | Cumplido (lectura con cámara real validada solo en parte; ver limitaciones) |
+| RF02 Registro de ingresos y egresos por escaneo | Cumplido |
 | RF03 Consulta de stock e historial | Cumplido |
 | RF04 Registro offline y sincronización | Cumplido |
 

@@ -1,0 +1,605 @@
+{
+ "escena_01": {
+  "dispositivo": "emulador",
+  "duracion": 61.96,
+  "marcas": [
+   {
+    "s": 2.63,
+    "label": "toque: nombre@empresa.com",
+    "toque": {
+     "s": 3.94,
+     "x": 0.3009,
+     "y": 0.5871
+    }
+   },
+   {
+    "s": 6.35,
+    "label": "escribe: juan.perez@ezbox.com"
+   },
+   {
+    "s": 9.59,
+    "label": "siguiente campo"
+   },
+   {
+    "s": 11.42,
+    "label": "escribe: ezbox123"
+   },
+   {
+    "s": 13.41,
+    "label": "cierra el teclado"
+   },
+   {
+    "s": 16.7,
+    "label": "toque: Ingresar como operario",
+    "toque": {
+     "s": 17.99,
+     "x": 0.5,
+     "y": 0.7879
+    }
+   },
+   {
+    "s": 23.32,
+    "label": "vuelve la red"
+   },
+   {
+    "s": 26.76,
+    "label": "toque: contraseña",
+    "toque": {
+     "s": 26.77,
+     "x": 0.4,
+     "y": 0.7
+    }
+   },
+   {
+    "s": 30.54,
+    "label": "escribe: ezbox321"
+   },
+   {
+    "s": 32.49,
+    "label": "cierra el teclado"
+   },
+   {
+    "s": 35.77,
+    "label": "toque: Ingresar como operario",
+    "toque": {
+     "s": 37.05,
+     "x": 0.5,
+     "y": 0.7879
+    }
+   },
+   {
+    "s": 44.3,
+    "label": "toque: contraseña",
+    "toque": {
+     "s": 44.31,
+     "x": 0.4,
+     "y": 0.7
+    }
+   },
+   {
+    "s": 47.12,
+    "label": "escribe: ezbox123"
+   },
+   {
+    "s": 49.01,
+    "label": "cierra el teclado"
+   },
+   {
+    "s": 52.85,
+    "label": "toque: Ingresar como operario",
+    "toque": {
+     "s": 54.15,
+     "x": 0.5,
+     "y": 0.7879
+    }
+   }
+  ]
+ },
+ "escena_02": {
+  "dispositivo": "emulador",
+  "duracion": 47.86,
+  "marcas": [
+   {
+    "s": 3.29,
+    "label": "toque: Egreso de Stock",
+    "toque": {
+     "s": 4.62,
+     "x": 0.7074,
+     "y": 0.4246
+    }
+   },
+   {
+    "s": 12.51,
+    "label": "camina hacia el QR"
+   },
+   {
+    "s": 17.99,
+    "label": "código leído"
+   },
+   {
+    "s": 22.17,
+    "label": "escribe: 3"
+   },
+   {
+    "s": 25.67,
+    "label": "confirma con el teclado"
+   },
+   {
+    "s": 31.63,
+    "label": "toque: Historial",
+    "toque": {
+     "s": 32.88,
+     "x": 0.5,
+     "y": 0.9175
+    }
+   },
+   {
+    "s": 37.95,
+    "label": "toque: Caja de cartón 40x30x30",
+    "toque": {
+     "s": 39.27,
+     "x": 0.4213,
+     "y": 0.2567
+    }
+   }
+  ]
+ },
+ "escena_03": {
+  "dispositivo": "emulador",
+  "duracion": 87.09,
+  "marcas": [
+   {
+    "s": 2.86,
+    "label": "toque: Egreso de Stock",
+    "toque": {
+     "s": 4.11,
+     "x": 0.7074,
+     "y": 0.4246
+    }
+   },
+   {
+    "s": 10.84,
+    "label": "camina hacia el QR"
+   },
+   {
+    "s": 15.03,
+    "label": "código leído"
+   },
+   {
+    "s": 20.28,
+    "label": "escribe: 11"
+   },
+   {
+    "s": 24.41,
+    "label": "confirma con el teclado"
+   },
+   {
+    "s": 25.02,
+    "label": "bloqueo por stock"
+   },
+   {
+    "s": 31.1,
+    "label": "toque: Volver",
+    "toque": {
+     "s": 32.34,
+     "x": 0.112,
+     "y": 0.0992
+    }
+   },
+   {
+    "s": 36.71,
+    "label": "toque: Egreso de Stock",
+    "toque": {
+     "s": 38.0,
+     "x": 0.7074,
+     "y": 0.4246
+    }
+   },
+   {
+    "s": 48.09,
+    "label": "toque: Ingresar Manualmente",
+    "toque": {
+     "s": 49.59,
+     "x": 0.5,
+     "y": 0.8783
+    }
+   },
+   {
+    "s": 57.12,
+    "label": "toque: Ej. 7798123456783",
+    "toque": {
+     "s": 58.69,
+     "x": 0.2667,
+     "y": 0.75
+    }
+   },
+   {
+    "s": 63.24,
+    "label": "escribe: 7790001999998"
+   },
+   {
+    "s": 73.12,
+    "label": "toque: Buscar",
+    "toque": {
+     "s": 74.79,
+     "x": 0.5,
+     "y": 0.3617
+    }
+   },
+   {
+    "s": 76.63,
+    "label": "artículo no registrado",
+    "toque": {
+     "s": 88.39,
+     "x": 0.1167,
+     "y": 0.1033
+    }
+   }
+  ]
+ },
+ "escena_04": {
+  "dispositivo": "emulador",
+  "duracion": 64.25,
+  "marcas": [
+   {
+    "s": 2.75,
+    "label": "toque: Inventario",
+    "toque": {
+     "s": 4.04,
+     "x": 0.8398,
+     "y": 0.9175
+    }
+   },
+   {
+    "s": 9.18,
+    "label": "toque: Buscar por nombre o código",
+    "toque": {
+     "s": 10.48,
+     "x": 0.4102,
+     "y": 0.1758
+    }
+   },
+   {
+    "s": 12.84,
+    "label": "escribe: caja"
+   },
+   {
+    "s": 18.21,
+    "label": "toque: Caja de cartón 40x30x30",
+    "toque": {
+     "s": 19.52,
+     "x": 0.4167,
+     "y": 0.2917
+    }
+   },
+   {
+    "s": 26.66,
+    "label": "toque: Volver",
+    "toque": {
+     "s": 27.92,
+     "x": 0.112,
+     "y": 0.0992
+    }
+   },
+   {
+    "s": 31.15,
+    "label": "toque: Historial",
+    "toque": {
+     "s": 32.45,
+     "x": 0.5,
+     "y": 0.9175
+    }
+   },
+   {
+    "s": 37.75,
+    "label": "toque: Caja de cartón 40x30x30",
+    "toque": {
+     "s": 39.06,
+     "x": 0.4213,
+     "y": 0.2567
+    }
+   },
+   {
+    "s": 45.71,
+    "label": "toque: Volver",
+    "toque": {
+     "s": 47.0,
+     "x": 0.112,
+     "y": 0.0992
+    }
+   },
+   {
+    "s": 50.56,
+    "label": "toque: Requiere revisión",
+    "toque": {
+     "s": 51.91,
+     "x": 0.7704,
+     "y": 0.1967
+    }
+   },
+   {
+    "s": 57.28,
+    "label": "toque: Requiere revisión",
+    "toque": {
+     "s": 58.48,
+     "x": 0.7704,
+     "y": 0.1967
+    }
+   }
+  ]
+ },
+ "escena_05": {
+  "dispositivo": "emulador",
+  "duracion": 57.11,
+  "marcas": [
+   {
+    "s": 2.44,
+    "label": "toque: Egreso de Stock",
+    "toque": {
+     "s": 3.77,
+     "x": 0.7074,
+     "y": 0.4246
+    }
+   },
+   {
+    "s": 8.44,
+    "label": "toque: Don.t allow",
+    "toque": {
+     "s": 9.33,
+     "x": 0.5,
+     "y": 0.6362
+    }
+   },
+   {
+    "s": 10.7,
+    "label": "sin permiso"
+   },
+   {
+    "s": 20.16,
+    "label": "toque: Ingresar Manualmente",
+    "toque": {
+     "s": 21.6,
+     "x": 0.5,
+     "y": 0.8783
+    }
+   },
+   {
+    "s": 28.6,
+    "label": "toque: Ej. 7798123456783",
+    "toque": {
+     "s": 30.16,
+     "x": 0.2667,
+     "y": 0.75
+    }
+   },
+   {
+    "s": 33.78,
+    "label": "escribe: 7790001000019"
+   },
+   {
+    "s": 40.69,
+    "label": "toque: Buscar",
+    "toque": {
+     "s": 42.24,
+     "x": 0.5,
+     "y": 0.3617
+    }
+   },
+   {
+    "s": 43.92,
+    "label": "encontrado por código"
+   },
+   {
+    "s": 49.55,
+    "label": "toque: Volver",
+    "toque": {
+     "s": 50.83,
+     "x": 0.112,
+     "y": 0.0992
+    }
+   }
+  ]
+ },
+ "escena_06": {
+  "dispositivo": "emulador",
+  "duracion": 59.71,
+  "marcas": [
+   {
+    "s": 2.15,
+    "label": "modo avión"
+   },
+   {
+    "s": 7.22,
+    "label": "toque: Egreso de Stock",
+    "toque": {
+     "s": 8.5,
+     "x": 0.7074,
+     "y": 0.4246
+    }
+   },
+   {
+    "s": 15.87,
+    "label": "camina hacia el QR"
+   },
+   {
+    "s": 19.87,
+    "label": "código leído"
+   },
+   {
+    "s": 24.98,
+    "label": "escribe: 3"
+   },
+   {
+    "s": 28.67,
+    "label": "confirma con el teclado"
+   },
+   {
+    "s": 35.14,
+    "label": "toque: Historial",
+    "toque": {
+     "s": 36.43,
+     "x": 0.5,
+     "y": 0.9175
+    }
+   },
+   {
+    "s": 41.81,
+    "label": "cierre forzado"
+   },
+   {
+    "s": 44.77,
+    "label": "reapertura"
+   },
+   {
+    "s": 50.81,
+    "label": "toque: Historial",
+    "toque": {
+     "s": 52.11,
+     "x": 0.5,
+     "y": 0.9175
+    }
+   }
+  ]
+ },
+ "escena_07a": {
+  "dispositivo": "telefono",
+  "duracion": 60.91,
+  "marcas": [
+   {
+    "s": 2.26,
+    "label": "sin red"
+   },
+   {
+    "s": 7.12,
+    "label": "toque: Egreso de Stock",
+    "toque": {
+     "s": 8.46,
+     "x": 0.7102,
+     "y": 0.402
+    }
+   },
+   {
+    "s": 18.56,
+    "label": "toque: Ingresar Manualmente",
+    "toque": {
+     "s": 20.17,
+     "x": 0.5,
+     "y": 0.8836
+    }
+   },
+   {
+    "s": 27.78,
+    "label": "toque: Ej. 7798123456783",
+    "toque": {
+     "s": 29.45,
+     "x": 0.2537,
+     "y": 0.7613
+    }
+   },
+   {
+    "s": 32.77,
+    "label": "escribe: 7790001000019"
+   },
+   {
+    "s": 40.36,
+    "label": "toque: Buscar",
+    "toque": {
+     "s": 42.33,
+     "x": 0.5,
+     "y": 0.3183
+    }
+   },
+   {
+    "s": 48.02,
+    "label": "escribe: 6"
+   },
+   {
+    "s": 52.89,
+    "label": "confirma con el teclado"
+   }
+  ]
+ },
+ "escena_07b": {
+  "dispositivo": "emulador",
+  "duracion": 11.47,
+  "marcas": [
+   {
+    "s": 2.06,
+    "label": "vuelve la red"
+   },
+   {
+    "s": 4.33,
+    "label": "sincronizado"
+   }
+  ]
+ },
+ "escena_07c": {
+  "dispositivo": "telefono",
+  "duracion": 28.58,
+  "marcas": [
+   {
+    "s": 2.79,
+    "label": "vuelve la red"
+   },
+   {
+    "s": 6.71,
+    "label": "marca de revisión"
+   },
+   {
+    "s": 11.98,
+    "label": "toque: Requiere revisión",
+    "toque": {
+     "s": 13.36,
+     "x": 0.7694,
+     "y": 0.1859
+    }
+   },
+   {
+    "s": 18.57,
+    "label": "toque: Caja de cartón 40x30x30",
+    "toque": {
+     "s": 19.93,
+     "x": 0.4185,
+     "y": 0.2433
+    }
+   }
+  ]
+ },
+ "escena_07d": {
+  "dispositivo": "emulador",
+  "duracion": 24.88,
+  "marcas": [
+   {
+    "s": 2.32,
+    "label": "toque: Inventario",
+    "toque": {
+     "s": 3.56,
+     "x": 0.8398,
+     "y": 0.9175
+    }
+   },
+   {
+    "s": 5.62,
+    "label": "toque: Buscar por nombre o código",
+    "toque": {
+     "s": 6.95,
+     "x": 0.4102,
+     "y": 0.1758
+    }
+   },
+   {
+    "s": 9.26,
+    "label": "escribe: caja"
+   },
+   {
+    "s": 13.84,
+    "label": "toque: Caja de cartón 40x30x30",
+    "toque": {
+     "s": 15.09,
+     "x": 0.4167,
+     "y": 0.2917
+    }
+   }
+  ]
+ }
+}
