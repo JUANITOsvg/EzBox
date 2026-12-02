@@ -1,26 +1,145 @@
 # EzBox 📦
 
-**EzBox** es una aplicación móvil nativa para Android diseñada para la gestión rápida y eficiente de inventario y control de stock, integrando escaneo de códigos de barras y almacenamiento local para un funcionamiento *offline-first*.
-
+**EzBox** es una aplicación Android para registrar ingresos y egresos de stock escaneando el código de barras o QR
+de cada artículo. Funciona sin conexión (*offline first*): guarda los movimientos en el teléfono y los sincroniza con
+un servidor central cuando vuelve la red, resolviendo en el servidor los conflictos entre dispositivos. Tiene un
+único perfil de usuario: el operario.
 
 ## Entregables
 
-Todos los entregables del proyecto se encuentran en la carpeta [`entrega final/`](entrega%20final/).
+Todos los entregables del proyecto se encuentran en la carpeta [`entrega final/`](entrega%20final/): el documento
+final, la app compilada (`.apk`) y su [guía de instalación](entrega%20final/README.md).
 
+## Repositorio
 
-## Funcionalidades Principales
+```
+EzBox/
+├── entrega final/      Entregables: documento final, APK e instrucciones de instalación
+├── app/EzBox/
+│   ├── android/        App Android (Kotlin + Jetpack Compose)
+│   ├── servidor/       API REST (Spring Boot 3 + Kotlin)
+│   ├── db/init.sql     Esquema de la base, usuarios de prueba y catálogo
+│   ├── docker-compose.yml
+│   └── docs/           RESULTADOS.md (validación), capturas y códigos de prueba
+├── document/           Consigna (TPOA_2026.pdf) y documento del proyecto
+├── figma/              Exportación del diseño UX/UI
+└── video/              Video demo (Remotion), guion y flujos de grabación
+```
 
-* **Gestión de Inventario:** Alta, modificación y control general de productos y categorías.
-* **Escaneo de Códigos de Barras:** Identificación rápida mediante cámara utilizando ML Kit.
-* **Almacenamiento Local:** Persistencia de datos en el dispositivo para operar sin conexión a internet, ademas de cloud-syncs en momentos de disponibilidad de red.
+## Instrucciones de ejecución
 
-## Tecnologías
+1. Levantar el servidor y la base con Docker:
 
-* **Lenguaje:** Kotlin
-* **Plataforma:** Android Nativo
-* **Arquitectura:** MVVM (Model-View-ViewModel)
-* **Base de Datos:** Room
-* **Escáner:** Google ML Kit / CameraX
+   ```bash
+   git clone https://github.com/JUANITOsvg/EzBox.git
+   cd EzBox/app/EzBox
+   cp .env.example .env              # completar EZBOX_DB_PASSWORD y EZBOX_JWT_SECRETO (32 caracteres o más)
+   docker compose up --build --wait  # API en http://localhost:8080
+   ```
+
+2. Instalar la app:
+   - **Sin compilar:** usar la APK de [`entrega final/apk/`](entrega%20final/apk/) que corresponda (emulador o
+     teléfono por USB). Los pasos están en [`entrega final/README.md`](entrega%20final/README.md).
+   - **Compilando:** con el emulador encendido, `cd android && ./gradlew :app:installDebug`.
+3. Ingresar con `juan.perez@ezbox.com` / `ezbox123`.
+
+La guía completa (teléfono por Wi-Fi, usuarios, catálogo, contrato de la API y pruebas) está en
+[`app/EzBox/README.md`](app/EzBox/README.md).
+
+## Arquitectura final
+
+```
+ App Android (MVVM + Clean Architecture)                Servidor                     Base central
+┌───────────────────────────────────────┐   HTTP+JWT   ┌──────────────────────┐ JDBC ┌──────────────┐
+│ presentation  Compose + ViewModels    │  ─────────▶  │ Spring Boot 3        │ ───▶ │ PostgreSQL 16│
+│ domain        casos de uso, modelos   │  ◀─────────  │ Spring Security+JWT  │      │              │
+│ data          Room · DataStore ·      │   Retrofit   │ reglas de stock y    │      │              │
+│               Retrofit · WorkManager  │              │ conflictos           │      │              │
+│               CameraX + ML Kit        │              └──────────────────────┘      └──────────────┘
+└───────────────────────────────────────┘                    Docker Compose
+```
+
+- **Presentación:** pantallas en Jetpack Compose y ViewModels que exponen el estado con `StateFlow`. La navegación
+  usa Navigation Compose.
+- **Dominio:** Kotlin puro, sin dependencias de Android. Contiene los modelos, las interfaces de repositorio y los
+  casos de uso: `IniciarSesion`, `RegistrarMovimiento`, `ConsultarStock`, `ConsultarHistorial` y
+  `SincronizarMovimientos`.
+- **Datos:** implementa los repositorios. Room es la fuente de verdad local, DataStore guarda la sesión y los
+  cursores de sincronización, y Retrofit habla con la API. WorkManager envía los pendientes cuando hay red.
+- **Servidor:** recibe lotes de movimientos, actualiza el stock en la misma transacción y marca los conflictos. Los
+  movimientos son inmutables: un trigger de la base impide editarlos o borrarlos.
+
+Las figuras de flujo de datos y de topología están en el documento final.
+
+## Tecnologías utilizadas
+
+| Capa | Tecnología | Para qué |
+|---|---|---|
+| App | Kotlin, Android nativo (minSdk 26, targetSdk 35) | Lenguaje y plataforma |
+| UI | Jetpack Compose (Material 3), Navigation Compose | Pantallas y navegación |
+| Estado | ViewModel + `StateFlow` | La UI reacciona sola a los cambios de datos |
+| Persistencia local | Room, DataStore | Movimientos y catálogo; sesión y cursores |
+| Red | Retrofit + interceptor JWT | Comunicación con la API |
+| Sincronización | WorkManager | Envío en segundo plano con red disponible y espera exponencial |
+| Escaneo | CameraX + Google ML Kit | Lectura de códigos de barras y QR |
+| Servidor | Spring Boot 3 (Kotlin), Spring Security, JWT, JDBC | API REST |
+| Base central | PostgreSQL 16 | Stock y movimientos de todos los dispositivos |
+| Entorno | Docker Compose | Levanta base y servidor con un comando |
+| Pruebas | JUnit, Robolectric, Testcontainers, pruebas instrumentadas | Validación de la app y del servidor |
+
+## Funcionalidades implementadas
+
+- **Inicio de sesión** contra el servidor, con la sesión guardada entre aperturas de la app.
+- **Ingreso y egreso de stock** en 4 pasos: elegir la operación, escanear, indicar la cantidad y confirmar.
+- **Escáner** con la cámara (CameraX + ML Kit) e ingreso manual del código como alternativa.
+- **Validaciones:** cantidad inválida, egreso mayor al stock y artículo no registrado.
+- **Inventario** con búsqueda, ficha del artículo y **conteo rápido** por escaneo.
+- **Historial** de movimientos con detalle y filtro «Requiere revisión».
+- **Modo offline:** indicador Online/Offline, movimientos PENDIENTES guardados en el teléfono y sincronización
+  automática o manual («Sincronizar Ahora»).
+- **Conflictos entre dispositivos:** si dos egresos dejan el stock negativo, el servidor acepta ambos y marca el
+  último para revisión.
+- **Estados de pantalla:** carga, contenido, vacío, error, sin conexión y sin permiso de cámara.
+
+## Requisitos funcionales alcanzados
+
+| Requisito | Estado | Validación |
+|---|---|---|
+| RF01 Autenticación | Cumplido | P10, P11, P13 |
+| RF02 Registro de ingresos y egresos por escaneo | Cumplido | P01–P04 |
+| RF03 Consulta de stock e historial | Cumplido | P05 |
+| RF04 Registro offline y sincronización | Cumplido | P06–P09 |
+
+Los requisitos no funcionales RNF01–RNF08 también se cumplen. Los casos de prueba P01–P13, los riesgos R1–R9 y
+las mediciones están en [`app/EzBox/docs/RESULTADOS.md`](app/EzBox/docs/RESULTADOS.md).
+
+## Decisiones relevantes
+
+- **Offline first con Room como fuente de verdad.** Todo movimiento se guarda primero en el teléfono como PENDIENTE.
+  La UI nunca espera a la red.
+- **Movimientos idempotentes.** Cada movimiento lleva un UUID generado en el teléfono. Un reenvío responde DUPLICADO
+  y el stock cambia una sola vez, aunque la conexión se corte durante el envío.
+- **Conflictos resueltos en el servidor.** El servidor no rechaza un egreso que deja el stock negativo: lo acepta con
+  `requiereRevision = true`. Así no se pierde una operación que ya ocurrió físicamente.
+- **Movimientos inmutables.** El stock es siempre la suma de los movimientos aceptados. Por eso el stock de apertura
+  se carga como movimientos de una cuenta técnica.
+- **Usuario tomado del token.** El servidor ignora el usuario del cuerpo del pedido y usa el del JWT.
+- **Inyección de dependencias manual** (`AppContainer`), sin Hilt ni Koin, por el tamaño del proyecto.
+- **Alcance según el documento.** La app usa email para el acceso y no tiene alta de artículos, aunque el prototipo
+  de Figma los muestra.
+
+## Limitaciones conocidas
+
+- **Lectura con cámara real (R1).** La decodificación se validó con 20 códigos generados en emulador y teléfono. Con
+  la cámara solo se probó un QR en pantalla. Falta el lote completo de códigos impresos.
+- **HTTP solo en el entorno local.** La app acepta HTTP únicamente hacia `10.0.2.2`, `localhost`, `127.0.0.1` y la
+  IP de red local configurada. Un despliegue real requiere publicar el servidor con HTTPS.
+- **URL del servidor fija al compilar.** Para otra red o servidor hay que recompilar la app con `-Pezbox.apiUrl`.
+- **Las APK son debug.** Están firmadas con la clave de depuración y no se publicaron en una tienda.
+- **Un solo perfil.** No hay administración de usuarios, alta de artículos, compras, ventas ni reportes (fuera de
+  alcance).
+- **Code 39 sin dígito verificador.** Puede dar lecturas erróneas con el código girado. Conviene usar EAN/UPC,
+  Code 128 o QR.
 
 ## Diseño UX/UI (Figma)
 
@@ -249,12 +368,3 @@ dentro de Docker/Linux) y CRLF en `*.bat`, de modo que esos archivos no se rompa
 * **Maite Natali** — *Product Owner*
 * **Tomas Regueira** — *UX/UI Designer*
 * **Juan Ignacio Suazo Verger** — *Developer*
-
-## Instalación y Uso
-
-1. **Clonar el repositorio:**
-   ```bash
-   git clone https://github.com/JUANITOsvg/EzBox.git
-   ```
-2. **Seguir la puesta en marcha** (servidor con Docker, variables de entorno y compilación de la app) en
-   [`app/EzBox/README.md`](app/EzBox/README.md).
