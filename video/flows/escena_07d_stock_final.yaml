@@ -1,0 +1,34 @@
+# Generado por video/scripts/generar_flows.py — no editar a mano.
+appId: com.boxco.ezbox
+name: "Escena 07d · Stock final en el servidor: 7 − 3 − 6 = −2"
+---
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: "Actividad de hoy", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 4000 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/start?serial=emulator-5554&name=escena_07d')}
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1200 } }
+- extendedWaitUntil: { visible: "Inventario", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Inventario')}
+- tapOn: "Inventario"
+- extendedWaitUntil: { visible: "Buscar por nombre o código", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- extendedWaitUntil: { visible: "Buscar por nombre o código", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Buscar%20por%20nombre%20o%20c%C3%B3digo')}
+- tapOn: "Buscar por nombre o código"
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=escribe%3A%20caja')}
+- inputText: "caja"
+- waitForAnimationToEnd: { timeout: 1500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1500 } }
+- extendedWaitUntil: { visible: "Caja de cartón 40x30x30", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Caja%20de%20cart%C3%B3n%2040x30x30')}
+- tapOn: "Caja de cartón 40x30x30"
+- extendedWaitUntil: { visible: "Información del producto", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 4500 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/stop?serial=emulator-5554&name=escena_07d')}

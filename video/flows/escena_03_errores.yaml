@@ -1,0 +1,76 @@
+# Generado por video/scripts/generar_flows.py — no editar a mano.
+appId: com.boxco.ezbox
+name: "Escena 03 · Prevención de errores: egreso mayor al stock y artículo no registrado"
+---
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: "Actividad de hoy", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/pose/inicio')}
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/start?serial=emulator-5554&name=escena_03')}
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1500 } }
+- extendedWaitUntil: { visible: "Egreso de Stock", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Egreso%20de%20Stock')}
+- tapOn: "Egreso de Stock"
+- extendedWaitUntil: { visible: "Apuntá al código de barras o QR", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 1500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1500 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=camina%20hacia%20el%20QR')}
+- evalScript: ${http.get('http://127.0.0.1:7777/pose/caminar')}
+- extendedWaitUntil: { visible: "Caja de cartón 40x30x30", timeout: 25000 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=c%C3%B3digo%20le%C3%ADdo')}
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 2500 } }
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=escribe%3A%2011')}
+- inputText: "11"
+- waitForAnimationToEnd: { timeout: 1500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1200 } }
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=confirma%20con%20el%20teclado')}
+- pressKey: Enter
+- extendedWaitUntil: { visible: "Stock insuficiente.*", timeout: 15000 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=bloqueo%20por%20stock')}
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 4500 } }
+- extendedWaitUntil: { visible: "Volver", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Volver')}
+- tapOn: "Volver"
+- extendedWaitUntil: { visible: "Actividad de hoy", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1200 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/pose/inicio')}
+- extendedWaitUntil: { visible: "Egreso de Stock", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Egreso%20de%20Stock')}
+- tapOn: "Egreso de Stock"
+- extendedWaitUntil: { visible: "Apuntá al código de barras o QR", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 1500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1000 } }
+- extendedWaitUntil: { visible: "Ingresar Manualmente", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Ingresar%20Manualmente')}
+- tapOn: "Ingresar Manualmente"
+- extendedWaitUntil: { visible: "Ingresar código", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- extendedWaitUntil: { visible: "Ej. 7798123456783", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Ej.%207798123456783')}
+- tapOn: "Ej. 7798123456783"
+- waitForAnimationToEnd: { timeout: 1500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=escribe%3A%207790001999998')}
+- inputText: "7790001999998"
+- waitForAnimationToEnd: { timeout: 1500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1000 } }
+- extendedWaitUntil: { visible: "Buscar", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=toque%3A%20Buscar')}
+- tapOn: "Buscar"
+- extendedWaitUntil: { visible: "Artículo no registrado", timeout: 15000 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=art%C3%ADculo%20no%20registrado')}
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 4500 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/stop?serial=emulator-5554&name=escena_03')}
+- tapOn: "Cerrar"

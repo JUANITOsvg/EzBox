@@ -1,0 +1,10 @@
+node_modules
+capturas-crudas
+out/*.mp4
+out/*.wav
+.env
+
+# Skills de Claude para Remotion (externas, se instalan con skills-lock)
+.agents/
+.claude/
+skills-lock.json

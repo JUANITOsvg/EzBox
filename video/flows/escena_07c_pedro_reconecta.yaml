@@ -1,0 +1,33 @@
+# Generado por video/scripts/generar_flows.py — no editar a mano.
+appId: com.boxco.ezbox
+name: "Escena 07c · Pedro recupera la red: el servidor acepta y marca «requiere revisión»"
+---
+- extendedWaitUntil: { visible: "Historial", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=toque%3A%20Historial')}
+- tapOn: "Historial"
+- extendedWaitUntil: { visible: "PENDIENTE", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/start?serial=ZY22KSCPZF&name=escena_07c')}
+- runFlow: { file: comun/pausa.yaml, env: { MS: 2000 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=vuelve%20la%20red')}
+- evalScript: ${http.get('http://127.0.0.1:7777/airplane/off?serial=ZY22KSCPZF')}
+- evalScript: ${http.get('http://127.0.0.1:7777/reverse/on?serial=ZY22KSCPZF')}
+- extendedWaitUntil: { visible: "REVISIÓN", timeout: 90000 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=marca%20de%20revisi%C3%B3n')}
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 3000 } }
+- extendedWaitUntil: { visible: "Requiere revisión", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=toque%3A%20Requiere%20revisi%C3%B3n')}
+- tapOn: "Requiere revisión"
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 3000 } }
+- extendedWaitUntil: { visible: "Caja de cartón 40x30x30", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=ZY22KSCPZF&label=toque%3A%20Caja%20de%20cart%C3%B3n%2040x30x30')}
+- tapOn: { text: "Caja de cartón 40x30x30", index: 0 }
+- extendedWaitUntil: { visible: "Detalle del movimiento", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 4500 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/stop?serial=ZY22KSCPZF&name=escena_07c')}
