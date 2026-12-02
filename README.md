@@ -78,6 +78,19 @@ o manual.
 | RF03 Consulta de stock e historial | Cumplido |
 | RF04 Registro offline y sincronización | Cumplido |
 
+## Requisitos no funcionales
+
+| Requisito | Criterio | Resultado |
+|---|---|---|
+| RNF01 Tiempo de respuesta | Consultar stock, guardar un movimiento y procesar un escaneo en 2 s o menos, con 1000 artículos | Cumple: 12 ms como máximo en el emulador |
+| RNF02 Usabilidad | Registrar un movimiento en 5 interacciones o menos | Cumple: 4 interacciones |
+| RNF03 Almacenamiento local | 30 movimientos guardados en 5 s o menos | Cumple: 9–13 ms en el emulador |
+| RNF04 Persistencia offline | Los pendientes sobreviven al cierre forzado y al reinicio | Cumple: 5 de 5 conservados |
+| RNF05 Seguridad | JWT de 24 h, contraseñas con BCrypt y 401 sin token válido | Cumple |
+| RNF06 Consistencia | Un UUID se cuenta una sola vez; el stock es la suma exacta de los movimientos | Cumple, también con lotes concurrentes |
+| RNF07 Tolerancia a fallos | Ningún movimiento se pierde ante cortes de red o del servidor | Cumple |
+| RNF08 Tiempo de sincronización | 30 pendientes sincronizados en 5 s o menos | Cumple en JVM: 458–581 ms |
+
 Casos de prueba, riesgos y mediciones en [`RESULTADOS.md`](app/EzBox/docs/RESULTADOS.md).
 
 ## Decisiones relevantes
