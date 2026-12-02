@@ -126,6 +126,10 @@ la excepción.
 | `POST /movimientos` `{dispositivoId, movimientos[]}` → `{resultados[{id, estado, requiereRevision, motivo}]}` | Token | 200, 400, 401 |
 | `GET /movimientos?desde=<ISO-8601>&requiereRevision=` | Token | 200, 401 |
 
+- **`GET /movimientos`**: además de los atributos del movimiento, cada elemento trae `articuloCodigo`,
+  `articuloNombre` y `usuarioNombre`, para mostrar el historial sin otra consulta.
+- **Descarga incremental**: la app pide los cambios con 5 s de solapamiento respecto de la última marca de tiempo
+  recibida, para no perder una transacción que confirmó tarde. Lo repetido se sobrescribe sin efecto.
 - **Formato**: las fechas viajan en ISO-8601 con zona (`2026-11-27T14:03:11-03:00`).
 - **Token**: el JWT (HS256, 24 h) lleva el id del usuario (`sub`) y su `nombre`. La app lo lee de ahí para mostrar el
   saludo y filtrar sus pendientes, y lo adjunta a cada solicitud con un interceptor de Retrofit. El servidor toma el
@@ -153,28 +157,11 @@ Los resultados están en [`docs/RESULTADOS.md`](docs/RESULTADOS.md).
 
 ## 5. Arquitectura de la app
 
-```
-presentation/  Pantallas Compose + ViewModels con StateFlow + Navigation Compose
-domain/        Kotlin puro: modelos, interfaces y casos de uso (IniciarSesion, RegistrarMovimiento,
-               ConsultarStock, ConsultarHistorial, SincronizarMovimientos)
-data/          Room (primera escritura, PENDIENTE), DataStore (sesión), Retrofit + interceptor,
-               WorkManager (red disponible, backoff exponencial), CameraX + ML Kit
-```
+![Capas de la app](../../graphs/capas-app.svg)
+
+CameraX entrega los cuadros de la cámara y ML Kit los decodifica; ML Kit no accede a la cámara por sí mismo.
 
 Vistas del operario: Acceso → Inicio → Escáner → Cantidad; Consultar stock → Escáner → Conteo rápido;
 Historial → Detalle del movimiento; Inventario → Información del producto. RNF02: el registro es elegir ingreso o
 egreso, escanear, indicar la cantidad y confirmar (4 interacciones). El campo de cantidad arranca vacío y con el
 cursor listo.
-
-## 6. Notas para el documento
-
-- **CameraX**: ML Kit necesita los cuadros de la cámara y la app los obtiene con CameraX. No figura en la tabla de
-  Tecnologías Previstas; conviene agregarlo.
-- **Respuesta de `GET /movimientos`**: además de los atributos de la entidad Movimiento, cada elemento trae
-  `articuloCodigo`, `articuloNombre` y `usuarioNombre`, para mostrar el historial sin otra consulta. El documento no
-  define el formato de esa respuesta; se puede agregar al contrato.
-- **Prototipo de Figma**: muestra legajo, motivo, ubicación, categoría, stock mínimo y alta de artículos. La app
-  sigue el documento (email, sin esos campos ni el alta). Si el prototipo se presenta junto al documento, conviene
-  alinearlo.
-- **Descarga incremental**: la app pide los cambios con 5 s de solapamiento respecto de la última marca de tiempo
-  recibida, para no perder una transacción que confirmó tarde. Lo repetido se sobrescribe sin efecto.

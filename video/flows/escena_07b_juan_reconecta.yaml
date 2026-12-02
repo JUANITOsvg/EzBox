@@ -1,0 +1,15 @@
+# Generado por video/scripts/generar_flows.py — no editar a mano.
+appId: com.boxco.ezbox
+name: "Escena 07b · Juan (emulador) recupera la red: su egreso se sincroniza primero"
+---
+- extendedWaitUntil: { visible: "Movimientos recientes", timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 2500 }
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/start?serial=emulator-5554&name=escena_07b')}
+- runFlow: { file: comun/pausa.yaml, env: { MS: 1500 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=vuelve%20la%20red')}
+- evalScript: ${http.get('http://127.0.0.1:7777/airplane/off?serial=emulator-5554')}
+- extendedWaitUntil: { notVisible: "PENDIENTE", timeout: 60000 }
+- evalScript: ${http.get('http://127.0.0.1:7777/marca?serial=emulator-5554&label=sincronizado')}
+- waitForAnimationToEnd: { timeout: 2500 }
+- runFlow: { file: comun/pausa.yaml, env: { MS: 3500 } }
+- evalScript: ${http.get('http://127.0.0.1:7777/rec/stop?serial=emulator-5554&name=escena_07b')}

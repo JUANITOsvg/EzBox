@@ -1,0 +1,7 @@
+# Pausa de lectura: espera un texto que nunca aparece. Uso: runFlow con env MS.
+appId: com.boxco.ezbox
+---
+- extendedWaitUntil:
+    visible: "__pausa__"
+    timeout: ${MS}
+    optional: true
