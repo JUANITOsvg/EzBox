@@ -6,6 +6,17 @@ hay red. Los conflictos entre dispositivos se resuelven en el servidor.
 
 Los entregables (documento final, APK, guía de instalación y video de demostración) están en [`entrega final/`](entrega%20final/).
 
+## Problema
+
+En muchos depósitos los movimientos de mercadería se anotan en papel o el operario tiene que ir hasta una
+computadora para cargarlos. Eso duplica el trabajo, genera errores de carga y diferencias entre el stock registrado
+y el real, y hace difícil seguir cada movimiento. EzBox permite registrar cada ingreso o egreso con el celular, en el
+lugar y en el momento en que ocurre.
+
+El único usuario es el operario: trabaja de pie y en movimiento, muchas veces con una mano ocupada, y el Wi-Fi del
+depósito puede ser intermitente. Por eso la app prioriza el escaneo sobre el tipeo, pocos pasos y botones grandes, y
+sigue funcionando sin conexión.
+
 ## Repositorio
 
 | Ruta | Contenido |
@@ -13,7 +24,7 @@ Los entregables (documento final, APK, guía de instalación y video de demostra
 | [`entrega final/`](entrega%20final/) | Documento final, APK, instrucciones de instalación y video de demostración |
 | [`app/EzBox/`](app/EzBox/) | App Android, servidor, base de datos, pruebas y su documentación técnica |
 | [`graphs/`](graphs/) | Diagramas de arquitectura (Excalidraw) |
-| [`figma/`](figma/) | Diseño UX/UI |
+| [`figma/`](figma/) | Diseño UX/UI ([prototipo en Figma](https://www.figma.com/proto/fnn6acapUgBSw99g7ezTnu/EzBox?node-id=6-317)) |
 | [`document/`](document/) | Consigna y documento del proyecto |
 | [`video/`](video/) | Fuentes del video de demostración |
 
@@ -66,6 +77,33 @@ o manual.
 | RF02 Registro de ingresos y egresos por escaneo | Cumplido |
 | RF03 Consulta de stock e historial | Cumplido |
 | RF04 Registro offline y sincronización | Cumplido |
+
+## Requisitos no funcionales
+
+| Requisito | Criterio | Resultado |
+|---|---|---|
+| RNF01 Tiempo de respuesta | Consultar stock, guardar un movimiento y procesar un escaneo en 2 s o menos, con 1000 artículos | Cumple: 12 ms como máximo en el emulador |
+| RNF02 Usabilidad | Registrar un movimiento en 5 interacciones o menos | Cumple: 4 interacciones |
+| RNF03 Almacenamiento local | 30 movimientos guardados en 5 s o menos | Cumple: 9–13 ms en el emulador |
+| RNF04 Persistencia offline | Los pendientes sobreviven al cierre forzado y al reinicio | Cumple: 5 de 5 conservados |
+| RNF05 Seguridad | JWT de 24 h, contraseñas con BCrypt y 401 sin token válido | Cumple |
+| RNF06 Consistencia | Un UUID se cuenta una sola vez; el stock es la suma exacta de los movimientos | Cumple, también con lotes concurrentes |
+| RNF07 Tolerancia a fallos | Ningún movimiento se pierde ante cortes de red o del servidor | Cumple |
+| RNF08 Tiempo de sincronización | 30 pendientes sincronizados en 5 s o menos | Cumple en JVM: 458–581 ms |
+
+## Riesgos técnicos
+
+| Riesgo | Estado |
+|---|---|
+| R1 La lectura de códigos falla con poca luz, códigos dañados o a distancia | Decodificación validada en el emulador; pendiente con cámara real (ver limitaciones) |
+| R2 Un corte durante la sincronización pierde o duplica movimientos | Validado: 0 perdidos y 0 duplicados |
+| R3 Dos dispositivos sin conexión dejan un stock incorrecto | Validado: stock final −1 y el último egreso marcado para revisión |
+| R4 Los movimientos se pierden al cerrar la app o reiniciar | Validado: 5 de 5 conservados |
+| R5 Un token vencido sin conexión bloquea la sincronización | Validado con vencimiento a los 30 s |
+| R6 La API puede usarse sin sesión | Validado: 401 sin token, vencido o alterado |
+| R7 La sincronización no cumple el tiempo esperado | Validado en JVM: 30 pendientes en menos de 0,6 s |
+| R8 Lotes simultáneos pierden una actualización de stock | Validado: stock igual a la suma exacta en todas las repeticiones |
+| R9 La app no se comunica con el servidor de desarrollo | Validado desde el emulador y desde un teléfono físico |
 
 Casos de prueba, riesgos y mediciones en [`RESULTADOS.md`](app/EzBox/docs/RESULTADOS.md).
 
