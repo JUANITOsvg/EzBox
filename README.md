@@ -13,7 +13,7 @@ Los entregables (documento final, APK, guía de instalación y video de demostra
 | [`entrega final/`](entrega%20final/) | Documento final, APK, instrucciones de instalación y video de demostración |
 | [`app/EzBox/`](app/EzBox/) | App Android, servidor, base de datos, pruebas y su documentación técnica |
 | [`graphs/`](graphs/) | Diagramas de arquitectura (Excalidraw) |
-| [`figma/`](figma/) | Diseño UX/UI |
+| [`figma/`](figma/) | Diseño UX/UI ([prototipo en Figma](https://www.figma.com/proto/fnn6acapUgBSw99g7ezTnu/EzBox?node-id=6-317)) |
 | [`document/`](document/) | Consigna y documento del proyecto |
 | [`video/`](video/) | Fuentes del video de demostración |
 
